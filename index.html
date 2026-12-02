@@ -1,340 +1,517 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#10b981">
-<title>КэшПлюс 2.5</title>
-<link rel="manifest" href="manifest.json">
-<style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card-2: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #10b981;
-    --accent-hover: #059669;
-    --danger: #ef4444;
-    --warn: #f59e0b;
-    --border: rgba(255,255,255,0.08);
-  }
-  body.light {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --card-2: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --accent: #10b981;
-    --accent-hover: #059669;
-    --danger: #dc2626;
-    --warn: #d97706;
-    --border: rgba(0,0,0,0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; transition: background 0.2s, color 0.2s; }
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
-  .logo-badge { width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; }
-  .header-actions { display: flex; gap: 8px; }
-  .icon-btn { background: var(--card-2); border: none; color: var(--text); width: 38px; height: 38px; border-radius: 12px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .container { max-width: 520px; margin: 0 auto; padding: 14px; }
-  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
-  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .stat-box { background: var(--card); border-radius: 16px; padding: 14px; border: 1px solid var(--border); }
-  .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .stat-val { font-size: 20px; font-weight: 800; }
-  .stat-val.green { color: var(--accent); }
-  input, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 15px; margin-bottom: 10px; outline: none; }
-  .btn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-  .btn:active { opacity: 0.85; }
-  .btn-secondary { background: var(--card-2); color: var(--text); }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-sm { padding: 8px 12px; font-size: 13px; width: auto; border-radius: 10px; }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .best-card-tip { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: var(--accent); padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
-  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); }
-  .item-row:last-child { border-bottom: none; }
-  .item-main { font-weight: 600; font-size: 14px; }
-  .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .progress-bg { width: 100%; height: 10px; background: var(--card-2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-  .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s; }
-  .progress-fill.warn { background: var(--warn); }
-  .progress-fill.danger { background: var(--danger); }
-  .tab-view { display: none; }
-  .tab-view.active { display: block; }
-  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 30; }
-  .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; flex: 1; }
-  .nav-btn.active { color: var(--accent); }
-  .nav-icon { font-size: 20px; }
-  .chat-box { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 4px; }
-  .msg { padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.4; max-width: 88%; }
-  .msg.bot { background: var(--card-2); align-self: flex-start; border-bottom-left-radius: 4px; }
-  .msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .chip { background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 99px; font-size: 12px; cursor: pointer; }
-  .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
-  .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
-  .switch input { opacity: 0; width: 0; height: 0; }
-  .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--card-2); border-radius: 99px; transition: .2s; }
-  .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
-  input:checked + .slider { background: var(--accent); }
-  input:checked + .slider:before { transform: translateX(22px); }
-  /* Lock screen */
-  #lockScreen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-  .pin-dots { display: flex; gap: 14px; margin: 20px 0; }
-  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent); }
-  .pin-dot.filled { background: var(--accent); }
-  .numpad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
-  .num-btn { height: 64px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 22px; font-weight: 700; cursor: pointer; }
-  .num-btn:active { background: var(--accent); color: #fff; }
-  /* Modal */
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; }
-  .modal-card { background: var(--card); width: 100%; max-width: 420px; border-radius: 20px; padding: 18px; }
-  video { width: 100%; border-radius: 12px; background: #000; max-height: 240px; object-fit: cover; margin-bottom: 10px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>КэшПлюс v3.0</title>
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #3b82f6;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent: #2563eb;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: rgba(15,23,42,0.09);
+      --shadow: 0 6px 20px rgba(15,23,42,0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
+      min-height: 100vh;
+    }
+    .header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #fff; font-size: 18px;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--primary); font-weight: 700; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: var(--surface-2); border: none; color: var(--text);
+      width: 38px; height: 38px; border-radius: 10px; font-size: 17px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { padding: 14px; max-width: 520px; margin: 0 auto; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-val { font-size: 20px; font-weight: 800; }
+    .stat-val.green { color: var(--primary); }
+
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 15px; margin-bottom: 10px; outline: none;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 8px 12px; font-size: 13px; width: auto; border-radius: 9px; }
+
+    .best-card-tip {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--primary);
+      padding: 10px 12px; border-radius: 11px; font-size: 13px;
+      font-weight: 600; margin-bottom: 12px;
+    }
+
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+    }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-title { font-weight: 700; font-size: 14px; }
+    .item-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .item-right { text-align: right; }
+    .item-amount { font-weight: 800; font-size: 14px; }
+    .item-cb { font-size: 11px; color: var(--primary); font-weight: 700; }
+
+    .progress-wrap { background: var(--surface-2); height: 10px; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s; }
+    .progress-bar.warn { background: var(--warning); }
+    .progress-bar.over { background: var(--danger); }
+
+    /* Chat */
+    .chat-box { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .msg { padding: 11px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; max-width: 88%; }
+    .msg.bot { background: var(--surface-2); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Switch */
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .switch-row:last-child { border-bottom: none; }
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: var(--surface-2);
+      border-radius: 34px; transition: 0.25s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 0;
+    }
+    .nav-btn span.ico { font-size: 19px; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modals & Lock Screen */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .overlay.show { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; width: 100%; max-width: 380px; text-align: center;
+    }
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary); }
+    .dot.filled { background: var(--primary); }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .num-btn {
+      background: var(--surface-2); border: none; color: var(--text);
+      font-size: 20px; font-weight: 700; padding: 15px; border-radius: 14px; cursor: pointer;
+    }
+    .num-btn:active { background: var(--primary); color: #fff; }
+    video { width: 100%; border-radius: 12px; background: #000; max-height: 220px; object-fit: cover; margin-bottom: 10px; }
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff; padding: 9px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 700; z-index: 90; display: none; box-shadow: var(--shadow);
+    }
+  </style>
 </head>
 <body>
 
-<div id="lockScreen">
-  <div class="logo-badge" style="width:52px;height:52px;font-size:24px;margin-bottom:12px;">₽</div>
-  <div style="font-weight:800;font-size:20px;">КэшПлюс защищён</div>
-  <div id="lockHint" style="color:var(--muted);font-size:13px;margin-top:4px;">Введите 4-значный PIN-код</div>
-  <div class="pin-dots" id="pinDots">
-    <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-  </div>
-  <div class="numpad">
-    <button class="num-btn" onclick="pressPin('1')">1</button>
-    <button class="num-btn" onclick="pressPin('2')">2</button>
-    <button class="num-btn" onclick="pressPin('3')">3</button>
-    <button class="num-btn" onclick="pressPin('4')">4</button>
-    <button class="num-btn" onclick="pressPin('5')">5</button>
-    <button class="num-btn" onclick="pressPin('6')">6</button>
-    <button class="num-btn" onclick="pressPin('7')">7</button>
-    <button class="num-btn" onclick="pressPin('8')">8</button>
-    <button class="num-btn" onclick="pressPin('9')">9</button>
-    <button class="num-btn" id="bioUnlockBtn" onclick="unlockBiometric()" style="font-size:20px;">👆</button>
-    <button class="num-btn" onclick="pressPin('0')">0</button>
-    <button class="num-btn" onclick="clearPin()" style="font-size:18px;">⌫</button>
-  </div>
-</div>
+<div id="toast" class="toast">Сохранено</div>
 
-<div class="modal" id="qrModal">
-  <div class="modal-card">
-    <div class="card-title">
-      <span>📷 Сканер QR-чека (ФНС)</span>
-      <button class="icon-btn" style="width:30px;height:30px;" onclick="closeQrModal()">✕</button>
+<header class="header">
+  <div class="brand">
+    <div class="logo-badge">К+</div>
+    <div>
+      <div class="brand-title">КэшПлюс</div>
+      <div class="brand-sub">v3.0 • PRO</div>
     </div>
-    <video id="qrVideo" playsinline autoplay muted></video>
-    <div id="qrStatus" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Наведите камеру на QR-код чека или вставьте строку ниже:</div>
-    <input type="text" id="qrRawInput" placeholder="t=20261202T1800&s=1250.00&fn=...">
-    <div class="row">
-      <button class="btn" onclick="parseQrText()">Распознать</button>
-      <button class="btn btn-secondary" onclick="fillDemoQr()">Тест чек</button>
-    </div>
-  </div>
-</div>
-
-<div class="header">
-  <div class="logo">
-    <div class="logo-badge">₽</div>
-    <span>КэшПлюс</span>
   </div>
   <div class="header-actions">
-    <button class="icon-btn" id="lockNowBtn" onclick="lockApp()" title="Заблокировать" style="display:none;">🔒</button>
-    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+    <button class="icon-btn" id="btn-theme" title="Сменить тему">☀️</button>
+    <button class="icon-btn" id="btn-lock-now" title="Заблокировать" style="display:none;">🔒</button>
   </div>
-</div>
+</header>
 
-<div class="container">
-  <!-- TAB 1: HOME -->
-  <div id="tab-home" class="tab-view active">
+<main class="container">
+
+  <!-- TAB 1: ГЛАВНАЯ -->
+  <section id="tab-home" class="tab-view active">
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-label">Потрачено в месяце</div>
-        <div class="stat-val" id="totalSpent">0 ₽</div>
+        <div class="stat-val" id="stat-spent">0 ₽</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Кэшбэк в копилку</div>
-        <div class="stat-val green" id="totalCashback">+0 ₽</div>
+        <div class="stat-label">Накоплено кэшбэка</div>
+        <div class="stat-val green" id="stat-cb">+0 ₽</div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
         <span>Новая покупка</span>
-        <button class="btn btn-secondary btn-sm" onclick="openQrModal()">📷 QR-чек</button>
+        <button class="btn btn-accent btn-sm" id="btn-open-qr">📷 Чек QR</button>
       </div>
-      <div id="cardTip" class="best-card-tip">💡 Добавьте свои карты во вкладке «Ещё», чтобы видеть лучший кэшбэк</div>
-      <select id="expCat" onchange="updateCardTip()">
-        <option value="Продукты">🛒 Продукты</option>
-        <option value="Кафе и еда">🍔 Кафе и еда</option>
-        <option value="Транспорт">🚕 Транспорт и авто</option>
-        <option value="Шопинг">🛍️ Шопинг и маркетплейсы</option>
-        <option value="Развлечения">🎬 Развлечения</option>
-        <option value="Другое">📦 Другое</option>
-      </select>
-      <div class="row">
-        <input type="number" id="expAmount" placeholder="Сумма, ₽" inputmode="decimal">
-        <input type="number" id="expPercent" placeholder="% кэшбэк" value="5" style="max-width:110px;" inputmode="decimal">
+
+      <div class="best-card-tip" id="best-card-tip">💡 Добавьте свои карты во вкладке «Ещё», чтобы получать автоподсказку лучшего кэшбэка.</div>
+
+      <div class="row-2">
+        <div>
+          <label>Сумма (₽)</label>
+          <input type="number" id="inp-amount" placeholder="1250" inputmode="decimal" />
+        </div>
+        <div>
+          <label>Категория</label>
+          <select id="inp-cat">
+            <option value="Продукты">🛒 Продукты</option>
+            <option value="Кафе и еда">🍔 Кафе и еда</option>
+            <option value="Транспорт">🚕 Транспорт</option>
+            <option value="Маркетплейсы">📦 Маркетплейсы</option>
+            <option value="Аптеки">💊 Аптеки</option>
+            <option value="Развлечения">🎬 Развлечения</option>
+            <option value="Другое">💳 Другое</option>
+          </select>
+        </div>
       </div>
-      <input type="text" id="expNote" placeholder="Комментарий (необязательно)">
-      <button class="btn" onclick="addExpense()">+ Добавить расход</button>
+
+      <div class="row-2">
+        <div>
+          <label>Карта оплаты</label>
+          <select id="inp-card"></select>
+        </div>
+        <div>
+          <label>Кэшбэк (%)</label>
+          <input type="number" id="inp-cb-pct" value="5" inputmode="decimal" />
+        </div>
+      </div>
+
+      <label>Комментарий (необязательно)</label>
+      <input type="text" id="inp-note" placeholder="Например: Пятёрочка" />
+
+      <button class="btn btn-primary" id="btn-add-tx">➕ Добавить расход</button>
     </div>
 
     <div class="card">
       <div class="card-title">
         <span>История операций</span>
-        <button class="btn btn-secondary btn-sm" onclick="exportCsv()">⬇ CSV</button>
+        <button class="btn btn-secondary btn-sm" id="btn-export-csv">📥 CSV</button>
       </div>
-      <div id="expenseList"></div>
+      <div id="tx-list"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- TAB 2: LIMITS & ANALYTICS -->
-  <div id="tab-limits" class="tab-view">
+  <!-- TAB 2: ЛИМИТЫ -->
+  <section id="tab-limits" class="tab-view">
     <div class="card">
-      <div class="card-title"><span>Задать месячный лимит</span></div>
-      <select id="limCat">
-        <option value="Продукты">🛒 Продукты</option>
-        <option value="Кафе и еда">🍔 Кафе и еда</option>
-        <option value="Транспорт">🚕 Транспорт и авто</option>
-        <option value="Шопинг">🛍️ Шопинг и маркетплейсы</option>
-        <option value="Развлечения">🎬 Развлечения</option>
-        <option value="Другое">📦 Другое</option>
-      </select>
-      <input type="number" id="limAmount" placeholder="Лимит на месяц, ₽" inputmode="numeric">
-      <button class="btn" onclick="saveLimit()">Сохранить лимит</button>
+      <div class="card-title">Установить лимит на месяц</div>
+      <div class="row-2">
+        <div>
+          <label>Категория</label>
+          <select id="lim-cat">
+            <option value="Продукты">🛒 Продукты</option>
+            <option value="Кафе и еда">🍔 Кафе и еда</option>
+            <option value="Транспорт">🚕 Транспорт</option>
+            <option value="Маркетплейсы">📦 Маркетплейсы</option>
+            <option value="Аптеки">💊 Аптеки</option>
+            <option value="Развлечения">🎬 Развлечения</option>
+            <option value="Другое">💳 Другое</option>
+          </select>
+        </div>
+        <div>
+          <label>Лимит (₽)</label>
+          <input type="number" id="lim-val" placeholder="10000" inputmode="numeric" />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-save-limit">💾 Сохранить лимит</button>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Расходы и лимиты по категориям</span></div>
-      <div id="limitsList"></div>
+      <div class="card-title">Контроль бюджета по категориям</div>
+      <div id="limits-list"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- TAB 3: SUBSCRIPTIONS -->
-  <div id="tab-subs" class="tab-view">
+  <!-- TAB 3: ПОДПИСКИ -->
+  <section id="tab-subs" class="tab-view">
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-label">Подписки в месяц</div>
-        <div class="stat-val" id="subsMonth">0 ₽</div>
+        <div class="stat-val" id="sub-month-total">0 ₽</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Подписки в год</div>
-        <div class="stat-val" id="subsYear">0 ₽</div>
+        <div class="stat-label">Съедают за год</div>
+        <div class="stat-val" style="color:var(--warning)" id="sub-year-total">0 ₽</div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Добавить регулярный платёж</span></div>
-      <input type="text" id="subName" placeholder="Название (Яндекс Плюс, Связь, Интернет)">
-      <div class="row">
-        <input type="number" id="subPrice" placeholder="Сумма, ₽" inputmode="decimal">
-        <input type="number" id="subDay" placeholder="Число (1-31)" min="1" max="31" style="max-width:135px;" inputmode="numeric">
-      </div>
-      <button class="btn" onclick="addSub()">+ Добавить подписку</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>Активные списания</span></div>
-      <div id="subsList"></div>
-    </div>
-  </div>
-
-  <!-- TAB 4: CASHBOT -->
-  <div id="tab-bot" class="tab-view">
-    <div class="card">
-      <div class="card-title"><span>🤖 Финансовый помощник КэшБот</span></div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="chips">
-        <button class="chip" onclick="askBot('Где я трачу больше всего?')">Где трачу больше всего?</button>
-        <button class="chip" onclick="askBot('Прогноз трат до конца месяца')">Прогноз на месяц</button>
-        <button class="chip" onclick="askBot('Анализ подписок и лимитов')">Анализ подписок</button>
-        <button class="chip" onclick="askBot('Как быстрее накопить на цель?')">Совет по копилке</button>
-      </div>
-      <div class="row">
-        <input type="text" id="botInput" placeholder="Задайте вопрос по вашим тратам..." style="margin-bottom:0;">
-        <button class="btn btn-sm" onclick="sendCustomBot()">➤</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 5: MORE (CARDS, GOAL, SECURITY) -->
-  <div id="tab-more" class="tab-view">
-    <div class="card">
-      <div class="card-title"><span>🎯 Копилка мечты</span></div>
-      <div id="goalInfo" style="font-size:14px;margin-bottom:6px;"></div>
-      <div class="progress-bg"><div class="progress-fill" id="goalBar" style="width:0%"></div></div>
-      <div class="row" style="margin-top:12px;">
-        <input type="text" id="goalTitleInput" placeholder="Цель (Новый смартфон)" style="margin-bottom:0;">
-        <input type="number" id="goalTargetInput" placeholder="Сумма ₽" style="max-width:120px;margin-bottom:0;">
-      </div>
-      <button class="btn btn-secondary" style="margin-top:8px;" onclick="saveGoal()">Обновить цель</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>💳 Мои карты и кэшбэк</span></div>
-      <input type="text" id="cardName" placeholder="Банк (Т-Банк, Альфа, Сбер)">
-      <div class="row">
-        <select id="cardCat" style="margin-bottom:0;">
-          <option value="Продукты">Продукты</option>
-          <option value="Кафе и еда">Кафе и еда</option>
-          <option value="Транспорт">Транспорт</option>
-          <option value="Шопинг">Шопинг</option>
-          <option value="Развлечения">Развлечения</option>
-          <option value="Все покупки">Все покупки</option>
-        </select>
-        <input type="number" id="cardPct" placeholder="%" style="max-width:85px;margin-bottom:0;">
-      </div>
-      <button class="btn" style="margin-top:10px;" onclick="addBankCard()">+ Добавить карту</button>
-      <div id="cardsList" style="margin-top:10px;"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>🔐 Защита и внешний вид</span></div>
-      <div class="switch-row">
-        <span>Светлая тема</span>
-        <label class="switch">
-          <input type="checkbox" id="lightThemeToggle" onchange="toggleThemeFromSwitch()">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="switch-row">
-        <span>Вход по PIN-коду</span>
-        <label class="switch">
-          <input type="checkbox" id="pinToggle" onchange="onPinToggle()">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div id="pinSetupBox" style="display:none;margin-top:8px;">
-        <div class="row">
-          <input type="password" id="newPinInput" maxlength="4" placeholder="4 цифры PIN" inputmode="numeric" style="margin-bottom:0;">
-          <button class="btn btn-sm" onclick="savePinCode()">Сохранить</button>
+      <div class="card-title">Добавить регулярный платёж</div>
+      <label>Название сервиса</label>
+      <input type="text" id="sub-name" placeholder="Яндекс Плюс, Связь, Спортзал..." />
+      <div class="row-2">
+        <div>
+          <label>Сумма (₽/мес)</label>
+          <input type="number" id="sub-price" placeholder="399" inputmode="decimal" />
+        </div>
+        <div>
+          <label>День списания (1-31)</label>
+          <input type="number" id="sub-day" min="1" max="31" placeholder="15" inputmode="numeric" />
         </div>
       </div>
+      <button class="btn btn-primary" id="btn-add-sub">🔄 Добавить подписку</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Активные списания</div>
+      <div id="subs-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: КЭШБОТ -->
+  <section id="tab-bot" class="tab-view">
+    <div class="card">
+      <div class="card-title">🤖 Умный помощник КэшБот</div>
+      <div class="chat-box" id="chat-box">
+        <div class="msg bot">Привет! Я проанализирую твои траты, лимиты, подписки и подскажу, как сэкономить больше кэшбэка. Выбери вопрос ниже или напиши свой:</div>
+      </div>
+      <div class="chips">
+        <button class="chip" data-q="Проанализируй мой бюджет">📊 Анализ бюджета</button>
+        <button class="chip" data-q="Где я трачу больше всего?">🔥 Главная дыра</button>
+        <button class="chip" data-q="Прогноз трат до конца месяца">📈 Прогноз на месяц</button>
+        <button class="chip" data-q="Сколько уходит на подписки?">🔄 Про подписки</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="bot-input" placeholder="Спроси о своих финансах..." style="margin-bottom:0;" />
+        <button class="btn btn-primary btn-sm" id="btn-bot-send" style="padding:0 16px;">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ЕЩЁ (КАРТЫ, КОПИЛКА, ЗАЩИТА) -->
+  <section id="tab-more" class="tab-view">
+    <!-- Копилка -->
+    <div class="card">
+      <div class="card-title">🎯 Копилка мечты</div>
+      <div class="row-2">
+        <div>
+          <label>Название цели</label>
+          <input type="text" id="goal-name" placeholder="Новый смартфон" />
+        </div>
+        <div>
+          <label>Нужно накопить (₽)</label>
+          <input type="number" id="goal-target" placeholder="50000" inputmode="numeric" />
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btn-save-goal" style="width:100%; margin-bottom:10px;">Обновить цель</button>
+      <div id="goal-box"></div>
+    </div>
+
+    <!-- Мои карты -->
+    <div class="card">
+      <div class="card-title">💳 Мои карты и кэшбэк</div>
+      <div class="row-2">
+        <div>
+          <label>Банк / Карта</label>
+          <input type="text" id="card-name" placeholder="Т-Банк Black" />
+        </div>
+        <div>
+          <label>Категория</label>
+          <select id="card-cat">
+            <option value="Продукты">Продукты</option>
+            <option value="Кафе и еда">Кафе и еда</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Маркетплейсы">Маркетплейсы</option>
+            <option value="Аптеки">Аптеки</option>
+            <option value="Развлечения">Развлечения</option>
+            <option value="Все покупки">Все покупки</option>
+          </select>
+        </div>
+      </div>
+      <label>Повышенный кэшбэк (%)</label>
+      <input type="number" id="card-pct" placeholder="5" inputmode="decimal" />
+      <button class="btn btn-primary" id="btn-add-card">➕ Сохранить карту</button>
+      <div id="cards-list" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- Безопасность -->
+    <div class="card">
+      <div class="card-title">🛡 Защита и настройки</div>
       <div class="switch-row">
-        <span>Вход по отпечатку пальца</span>
+        <div>
+          <div style="font-weight:700; font-size:14px;">Вход по PIN-коду</div>
+          <div style="font-size:12px; color:var(--text-muted);">Запрашивать 4 цифры при запуске</div>
+        </div>
         <label class="switch">
-          <input type="checkbox" id="bioToggle" onchange="onBioToggle()">
+          <input type="checkbox" id="toggle-pin" />
           <span class="slider"></span>
         </label>
       </div>
+
+      <div id="pin-setup-box" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+        <label>Задайте 4-значный PIN-код</label>
+        <div style="display:flex; gap:8px;">
+          <input type="password" id="new-pin-input" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="****" style="margin-bottom:0;" />
+          <button class="btn btn-primary btn-sm" id="btn-save-pin">Сохранить</button>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-weight:700; font-size:14px;">Вход по отпечатку пальца</div>
+          <div style="font-size:12px; color:var(--text-muted);">Биометрия устройства (Android / FaceID)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-bio" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="tab-home"><span class="ico">🏠</span><span>Главная</span></button>
+  <button class="nav-btn" data-tab="tab-limits"><span class="ico">📊</span><span>Лимиты</span></button>
+  <button class="nav-btn" data-tab="tab-subs"><span class="ico">🔄</span><span>Подписки</span></button>
+  <button class="nav-btn" data-tab="tab-bot"><span class="ico">🤖</span><span>КэшБот</span></button>
+  <button class="nav-btn" data-tab="tab-more"><span class="ico">⚙️</span><span>Ещё</span></button>
+</nav>
+
+<!-- MODAL: QR SCANNER -->
+<div class="overlay" id="qr-modal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span>📷 Сканер чека ФНС</span>
+      <button class="btn btn-secondary btn-sm" id="btn-close-qr">✕</button>
+    </div>
+    <video id="qr-video" playsinline></video>
+    <p id="qr-status" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Наведите камеру на QR-код внизу чека или вставьте строку ниже:</p>
+    <input type="text" id="qr-manual-text" placeholder="t=20261202T1800&s=1490.00&fn=..." />
+    <div class="row-2">
+      <button class="btn btn-secondary btn-sm" id="btn-demo-qr" style="width:100%;">Тест-чек 1 490 ₽</button>
+      <button class="btn btn-primary btn-sm" id="btn-parse-qr" style="width:100%;">Распознать</button>
     </div>
   </div>
 </div>
 
-<nav class="nav">
-  <button class="nav-btn active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>Главная</button>
-  <button class="nav-btn" onclick="switchTab('limits', this)"><span class="nav-icon">📊</span>Лимиты</button>
-  <button class="nav-btn" onclick="switchTab('subs', this)"><span class="nav-icon">🔄</span>Подписки</button>
-  <button class="nav-btn" onclick="switchTab('bot', this)"><span class="nav-icon">🤖</span>КэшБот</button>
-  <button class="nav-btn" onclick="switchTab('more', this)"><span class="nav-icon">⚙️</span>Ещё</button>
-</nav>
+<!-- LOCK SCREEN -->
+<div class="overlay" id="lock-screen">
+  <div class="modal-card">
+    <div style="font-size:32px; margin-bottom:6px;">🔒</div>
+    <div style="font-weight:800; font-size:18px;">КэшПлюс заблокирован</div>
+    <div style="font-size:12px; color:var(--text-muted);" id="lock-hint">Введите PIN-код для входа</div>
+    <div class="pin-dots" id="pin-dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="numpad">
+      <button class="num-btn" data-n="1">1</button>
+      <button class="num-btn" data-n="2">2</button>
+      <button class="num-btn" data-n="3">3</button>
+      <button class="num-btn" data-n="4">4</button>
+      <button class="num-btn" data-n="5">5</button>
+      <button class="num-btn" data-n="6">6</button>
+      <button class="num-btn" data-n="7">7</button>
+      <button class="num-btn" data-n="8">8</button>
+      <button class="num-btn" data-n="9">9</button>
+      <button class="num-btn" id="btn-bio-unlock">👆</button>
+      <button class="num-btn" data-n="0">0</button>
+      <button class="num-btn" id="btn-pin-del">⌫</button>
+    </div>
+  </div>
+</div>
 
 <script>
-  // Unregister old service workers to prevent stale cache
+(function() {
+  // Сброс старого Service Worker кэша, если он остался от v1
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
       for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
@@ -342,524 +519,541 @@
   }
 
   var state = {
-    expenses: JSON.parse(localStorage.getItem('kp_expenses') || '[]'),
-    limits: JSON.parse(localStorage.getItem('kp_limits') || '{}'),
-    subs: JSON.parse(localStorage.getItem('kp_subs') || '[]'),
-    cards: JSON.parse(localStorage.getItem('kp_cards') || '[]'),
-    goal: JSON.parse(localStorage.getItem('kp_goal') || '{"title":"Новый смартфон","target":50000}'),
     theme: localStorage.getItem('kp_theme') || 'dark',
-    pinEnabled: localStorage.getItem('kp_pin_enabled') === 'true',
+    txs: JSON.parse(localStorage.getItem('kp_txs') || '[]'),
+    cards: JSON.parse(localStorage.getItem('kp_cards') || '[{"id":1,"name":"Т-Банк Black","cat":"Продукты","pct":5},{"id":2,"name":"Альфа-Карта","cat":"Кафе и еда","pct":5},{"id":3,"name":"Ozon Карта","cat":"Маркетплейсы","pct":5}]'),
+    limits: JSON.parse(localStorage.getItem('kp_limits') || '{"Продукты":15000,"Кафе и еда":5000}'),
+    subs: JSON.parse(localStorage.getItem('kp_subs') || '[{"id":1,"name":"Яндекс Плюс","price":399,"day":15}]'),
+    goal: JSON.parse(localStorage.getItem('kp_goal') || '{"name":"Новый смартфон","target":50000}'),
+    pinEnabled: localStorage.getItem('kp_pin_on') === '1',
     pinCode: localStorage.getItem('kp_pin_code') || '',
-    bioEnabled: localStorage.getItem('kp_bio_enabled') === 'true'
+    bioEnabled: localStorage.getItem('kp_bio_on') === '1'
   };
 
   function saveState() {
-    localStorage.setItem('kp_expenses', JSON.stringify(state.expenses));
+    localStorage.setItem('kp_theme', state.theme);
+    localStorage.setItem('kp_txs', JSON.stringify(state.txs));
+    localStorage.setItem('kp_cards', JSON.stringify(state.cards));
     localStorage.setItem('kp_limits', JSON.stringify(state.limits));
     localStorage.setItem('kp_subs', JSON.stringify(state.subs));
-    localStorage.setItem('kp_cards', JSON.stringify(state.cards));
     localStorage.setItem('kp_goal', JSON.stringify(state.goal));
-    localStorage.setItem('kp_theme', state.theme);
-    localStorage.setItem('kp_pin_enabled', state.pinEnabled);
+    localStorage.setItem('kp_pin_on', state.pinEnabled ? '1' : '0');
     localStorage.setItem('kp_pin_code', state.pinCode);
-    localStorage.setItem('kp_bio_enabled', state.bioEnabled);
+    localStorage.setItem('kp_bio_on', state.bioEnabled ? '1' : '0');
   }
 
-  // Theme
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 2000);
+  }
+
+  // --- ТЕМА ---
   function applyTheme() {
+    var btn = document.getElementById('btn-theme');
+    var meta = document.getElementById('meta-theme-color');
     if (state.theme === 'light') {
       document.body.classList.add('light');
-      document.getElementById('themeBtn').textContent = '🌙';
-      document.getElementById('lightThemeToggle').checked = true;
+      btn.textContent = '🌙';
+      meta.setAttribute('content', '#f1f5f9');
     } else {
       document.body.classList.remove('light');
-      document.getElementById('themeBtn').textContent = '☀️';
-      document.getElementById('lightThemeToggle').checked = false;
+      btn.textContent = '☀️';
+      meta.setAttribute('content', '#0f172a');
     }
   }
-  function toggleTheme() {
-    state.theme = (state.theme === 'dark') ? 'light' : 'dark';
+  document.getElementById('btn-theme').addEventListener('click', function() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
     saveState();
     applyTheme();
-  }
-  function toggleThemeFromSwitch() {
-    state.theme = document.getElementById('lightThemeToggle').checked ? 'light' : 'dark';
-    saveState();
-    applyTheme();
-  }
+  });
+  applyTheme();
 
-  // Navigation
-  function switchTab(tabName, btn) {
-    var views = document.querySelectorAll('.tab-view');
-    for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
-    document.getElementById('tab-' + tabName).classList.add('active');
-    var btns = document.querySelectorAll('.nav-btn');
-    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-    btn.classList.add('active');
-    if (tabName === 'bot' && document.getElementById('chatBox').children.length === 0) {
-      addBotMessage('Привет! Я КэшБот 🤖. Нажми на подсказку ниже или задай вопрос по своим расходам и подпискам.');
-    }
-  }
+  // --- НАВИГАЦИЯ ---
+  var navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      navBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-view').forEach(function(v) { v.classList.remove('active'); });
+      document.getElementById(target).classList.add('active');
+      renderAll();
+    });
+  });
 
-  // Expenses & Cards
-  function updateCardTip() {
-    var cat = document.getElementById('expCat').value;
+  // --- КАРТЫ И АВТОПОДБОР ---
+  function updateBestCardTip() {
+    var cat = document.getElementById('inp-cat').value;
     var best = null;
-    for (var i = 0; i < state.cards.length; i++) {
-      var c = state.cards[i];
+    state.cards.forEach(function(c) {
       if (c.cat === cat || c.cat === 'Все покупки') {
         if (!best || c.pct > best.pct) best = c;
       }
-    }
-    var tipEl = document.getElementById('cardTip');
+    });
+    var tip = document.getElementById('best-card-tip');
+    var cardSelect = document.getElementById('inp-card');
+    var pctInput = document.getElementById('inp-cb-pct');
     if (best) {
-      tipEl.textContent = '💳 Лучшая карта для «' + cat + '»: ' + best.name + ' (' + best.pct + '%)';
-      document.getElementById('expPercent').value = best.pct;
+      tip.textContent = '💡 Выгоднее всего оплатить картой «' + best.name + '» — кэшбэк ' + best.pct + '%';
+      cardSelect.value = best.name;
+      pctInput.value = best.pct;
     } else if (state.cards.length > 0) {
-      tipEl.textContent = '💡 Для категории «' + cat + '» нет спецкарты — выбран стандартный кэшбэк';
+      tip.textContent = '💡 Для категории «' + cat + '» повышенной карты нет — используйте базовый кэшбэк.';
+      pctInput.value = 1;
     } else {
-      tipEl.textContent = '💡 Добавьте свои карты во вкладке «Ещё», чтобы видеть лучший кэшбэк';
+      tip.textContent = '💡 Добавьте свои карты во вкладке «Ещё» для автоподбора кэшбэка.';
     }
   }
+  document.getElementById('inp-cat').addEventListener('change', updateBestCardTip);
 
-  function addExpense() {
-    var amount = parseFloat(document.getElementById('expAmount').value);
-    var pct = parseFloat(document.getElementById('expPercent').value) || 0;
-    var cat = document.getElementById('expCat').value;
-    var note = document.getElementById('expNote').value.trim();
-    if (!amount || amount <= 0) { alert('Введите сумму покупки'); return; }
-    var cb = Math.round(amount * pct) / 100;
-    state.expenses.unshift({
+  // --- ДОБАВЛЕНИЕ РАСХОДА ---
+  document.getElementById('btn-add-tx').addEventListener('click', function() {
+    var amt = parseFloat(document.getElementById('inp-amount').value);
+    if (!amt || amt <= 0) { showToast('Введите сумму покупки'); return; }
+    var cat = document.getElementById('inp-cat').value;
+    var card = document.getElementById('inp-card').value || 'Основная карта';
+    var pct = parseFloat(document.getElementById('inp-cb-pct').value) || 0;
+    var note = document.getElementById('inp-note').value.trim() || cat;
+    var cb = Math.round(amt * (pct / 100) * 100) / 100;
+
+    state.txs.unshift({
       id: Date.now(),
+      amount: amt,
       cat: cat,
-      amount: amount,
+      card: card,
+      pct: pct,
       cb: cb,
       note: note,
       date: new Date().toLocaleDateString('ru-RU')
     });
-    document.getElementById('expAmount').value = '';
-    document.getElementById('expNote').value = '';
     saveState();
+    document.getElementById('inp-amount').value = '';
+    document.getElementById('inp-note').value = '';
     renderAll();
-  }
+    showToast('Расход добавлен! Кэшбэк +' + cb + ' ₽');
+  });
 
-  function deleteExpense(id) {
-    state.expenses = state.expenses.filter(function(e) { return e.id !== id; });
-    saveState();
-    renderAll();
-  }
+  // --- ЭКСПОРТ CSV ---
+  document.getElementById('btn-export-csv').addEventListener('click', function() {
+    if (!state.txs.length) { showToast('История пуста'); return; }
+    var csv = 'Дата;Категория;Описание;Карта;Сумма;Кэшбэк\n';
+    state.txs.forEach(function(t) {
+      csv += [t.date, t.cat, t.note, t.card, t.amount, t.cb].join(';') + '\n';
+    });
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'keshplus_report.csv';
+    a.click();
+    showToast('Отчёт CSV скачан');
+  });
 
-  // QR Scanner
+  // --- QR СКАНЕР ---
   var qrStream = null;
   var qrTimer = null;
-  function openQrModal() {
-    document.getElementById('qrModal').style.display = 'flex';
-    var video = document.getElementById('qrVideo');
+  document.getElementById('btn-open-qr').addEventListener('click', function() {
+    document.getElementById('qr-modal').classList.add('show');
+    var video = document.getElementById('qr-video');
+    var status = document.getElementById('qr-status');
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
         .then(function(stream) {
           qrStream = stream;
           video.srcObject = stream;
+          video.play();
           if ('BarcodeDetector' in window) {
             var detector = new BarcodeDetector({ formats: ['qr_code'] });
             qrTimer = setInterval(function() {
               detector.detect(video).then(function(codes) {
-                if (codes && codes.length > 0) {
-                  document.getElementById('qrRawInput').value = codes[0].rawValue;
-                  parseQrText();
+                if (codes.length > 0) {
+                  document.getElementById('qr-manual-text').value = codes[0].rawValue;
+                  parseQrString(codes[0].rawValue);
                 }
               }).catch(function(){});
-            }, 600);
+            }, 500);
+          } else {
+            status.textContent = 'Камера включена. Если авто-распознавание не сработает, вставьте строку чека ниже:';
           }
         })
         .catch(function() {
-          document.getElementById('qrStatus').textContent = 'Камера недоступна — вставьте строку чека вручную или нажмите «Тест чек»:';
+          status.textContent = 'Нет доступа к камере — вставьте строку чека вручную или нажмите «Тест-чек»:';
         });
     }
-  }
+  });
 
   function closeQrModal() {
-    document.getElementById('qrModal').style.display = 'none';
+    document.getElementById('qr-modal').classList.remove('show');
     if (qrTimer) clearInterval(qrTimer);
-    if (qrStream) {
-      qrStream.getTracks().forEach(function(t) { t.stop(); });
-      qrStream = null;
-    }
+    if (qrStream) { qrStream.getTracks().forEach(function(t) { t.stop(); }); qrStream = null; }
   }
+  document.getElementById('btn-close-qr').addEventListener('click', closeQrModal);
 
-  function fillDemoQr() {
-    document.getElementById('qrRawInput').value = 't=20261202T1945&s=1490.50&fn=9960440300123456&i=1245&fp=987654321&n=1';
-  }
-
-  function parseQrText() {
-    var raw = document.getElementById('qrRawInput').value.trim();
-    var match = raw.match(/[?&]s=([0-9.]+)/i) || raw.match(/^s=([0-9.]+)/i);
-    if (match && match[1]) {
-      document.getElementById('expAmount').value = parseFloat(match[1]);
-      document.getElementById('expNote').value = 'По чеку QR';
+  function parseQrString(raw) {
+    var m = raw.match(/[?&]s=([0-9.]+)/i);
+    if (m && m[1]) {
+      document.getElementById('inp-amount').value = parseFloat(m[1]);
+      document.getElementById('inp-note').value = 'Покупка по QR-чеку';
       closeQrModal();
+      showToast('Сумма из чека: ' + m[1] + ' ₽');
     } else {
-      alert('Не удалось найти сумму (параметр s=...) в строке чека');
+      showToast('Не найдена сумма (s=...) в строке чека');
+    }
+  }
+  document.getElementById('btn-demo-qr').addEventListener('click', function() {
+    var demo = 't=20261202T1930&s=1490.00&fn=9960440300&i=1245&fp=3849201&n=1';
+    document.getElementById('qr-manual-text').value = demo;
+    parseQrString(demo);
+  });
+  document.getElementById('btn-parse-qr').addEventListener('click', function() {
+    parseQrString(document.getElementById('qr-manual-text').value);
+  });
+
+  // --- ЛИМИТЫ ---
+  document.getElementById('btn-save-limit').addEventListener('click', function() {
+    var cat = document.getElementById('lim-cat').value;
+    var val = parseFloat(document.getElementById('lim-val').value);
+    if (!val || val <= 0) { showToast('Укажите сумму лимита'); return; }
+    state.limits[cat] = val;
+    saveState();
+    document.getElementById('lim-val').value = '';
+    renderAll();
+    showToast('Лимит для «' + cat + '» сохранён');
+  });
+
+  // --- ПОДПИСКИ ---
+  document.getElementById('btn-add-sub').addEventListener('click', function() {
+    var name = document.getElementById('sub-name').value.trim();
+    var price = parseFloat(document.getElementById('sub-price').value);
+    var day = parseInt(document.getElementById('sub-day').value, 10) || 1;
+    if (!name || !price) { showToast('Заполните название и сумму'); return; }
+    state.subs.push({ id: Date.now(), name: name, price: price, day: Math.min(31, Math.max(1, day)) });
+    saveState();
+    document.getElementById('sub-name').value = '';
+    document.getElementById('sub-price').value = '';
+    renderAll();
+    showToast('Подписка добавлена');
+  });
+
+  // --- КЭШБОТ ---
+  function askBot(question) {
+    var box = document.getElementById('chat-box');
+    var uMsg = document.createElement('div');
+    uMsg.className = 'msg user';
+    uMsg.textContent = question;
+    box.appendChild(uMsg);
+
+    var totalSpent = state.txs.reduce(function(s, t) { return s + t.amount; }, 0);
+    var totalCb = state.txs.reduce(function(s, t) { return s + t.cb; }, 0);
+    var subsMonth = state.subs.reduce(function(s, x) { return s + x.price; }, 0);
+
+    var byCat = {};
+    state.txs.forEach(function(t) { byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
+    var topCat = 'нет данных', topVal = 0;
+    Object.keys(byCat).forEach(function(k) { if (byCat[k] > topVal) { topVal = byCat[k]; topCat = k; } });
+
+    var q = question.toLowerCase();
+    var ans = '';
+    if (q.indexOf('дыра') !== -1 || q.indexOf('больше всего') !== -1) {
+      ans = topVal > 0
+        ? 'Больше всего денег уходит на категорию «' + topCat + '» — ' + topVal + ' ₽. Если сократить её на 20%, за год сохранишь ' + Math.round(topVal * 0.2 * 12) + ' ₽!'
+        : 'Пока трат нет. Добавь пару покупок на главной, и я найду главную статью расходов.';
+    } else if (q.indexOf('прогноз') !== -1) {
+      var dayOfMonth = Math.max(1, new Date().getDate());
+      var avgDay = Math.round(totalSpent / dayOfMonth);
+      ans = 'Средний расход в день: ' + avgDay + ' ₽. При таком темпе к концу месяца набежит около ' + (avgDay * 30 + subsMonth) + ' ₽ (с учётом подписок).';
+    } else if (q.indexOf('подпис') !== -1) {
+      ans = 'У тебя ' + state.subs.length + ' активных подписок на ' + subsMonth + ' ₽/мес. За год это ' + (subsMonth * 12) + ' ₽. Проверь, всеми ли сервисами пользуешься!';
+    } else {
+      ans = 'Сводка: потрачено ' + totalSpent + ' ₽, возвращено кэшбэком +' + Math.round(totalCb) + ' ₽. Обязательные подписки: ' + subsMonth + ' ₽/мес. Топ-категория: «' + topCat + '».';
+    }
+
+    var bMsg = document.createElement('div');
+    bMsg.className = 'msg bot';
+    bMsg.textContent = ans;
+    box.appendChild(bMsg);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  document.querySelectorAll('.chip').forEach(function(c) {
+    c.addEventListener('click', function() { askBot(c.getAttribute('data-q')); });
+  });
+  document.getElementById('btn-bot-send').addEventListener('click', function() {
+    var inp = document.getElementById('bot-input');
+    if (!inp.value.trim()) return;
+    askBot(inp.value.trim());
+    inp.value = '';
+  });
+
+  // --- КОПИЛКА И КАРТЫ ---
+  document.getElementById('btn-save-goal').addEventListener('click', function() {
+    var name = document.getElementById('goal-name').value.trim();
+    var target = parseFloat(document.getElementById('goal-target').value);
+    if (name) state.goal.name = name;
+    if (target > 0) state.goal.target = target;
+    saveState();
+    renderAll();
+    showToast('Цель копилки обновлена');
+  });
+
+  document.getElementById('btn-add-card').addEventListener('click', function() {
+    var name = document.getElementById('card-name').value.trim();
+    var cat = document.getElementById('card-cat').value;
+    var pct = parseFloat(document.getElementById('card-pct').value);
+    if (!name || !pct) { showToast('Укажите банк и процент'); return; }
+    state.cards.push({ id: Date.now(), name: name, cat: cat, pct: pct });
+    saveState();
+    document.getElementById('card-name').value = '';
+    document.getElementById('card-pct').value = '';
+    renderAll();
+    showToast('Карта добавлена');
+  });
+
+  // --- ЗАЩИТА (PIN + БИОМЕТРИЯ) ---
+  var togglePin = document.getElementById('toggle-pin');
+  var toggleBio = document.getElementById('toggle-bio');
+  var pinSetupBox = document.getElementById('pin-setup-box');
+
+  togglePin.checked = state.pinEnabled;
+  toggleBio.checked = state.bioEnabled;
+  if (state.pinEnabled) {
+    pinSetupBox.style.display = 'block';
+    document.getElementById('btn-lock-now').style.display = 'flex';
+  }
+
+  togglePin.addEventListener('change', function() {
+    if (togglePin.checked) {
+      pinSetupBox.style.display = 'block';
+      showToast('Введите 4 цифры PIN-кода и нажмите Сохранить');
+    } else {
+      state.pinEnabled = false;
+      state.bioEnabled = false;
+      toggleBio.checked = false;
+      pinSetupBox.style.display = 'none';
+      document.getElementById('btn-lock-now').style.display = 'none';
+      saveState();
+      showToast('Вход по PIN-коду отключён');
+    }
+  });
+
+  document.getElementById('btn-save-pin').addEventListener('click', function() {
+    var val = document.getElementById('new-pin-input').value.trim();
+    if (!/^[0-9]{4}$/.test(val)) { showToast('PIN должен состоять из 4 цифр'); return; }
+    state.pinCode = val;
+    state.pinEnabled = true;
+    saveState();
+    document.getElementById('btn-lock-now').style.display = 'flex';
+    showToast('PIN-код установлен!');
+  });
+
+  toggleBio.addEventListener('change', function() {
+    if (toggleBio.checked) {
+      if (!state.pinEnabled || !state.pinCode) {
+        toggleBio.checked = false;
+        showToast('Сначала включите и сохраните резервный PIN-код');
+        return;
+      }
+      state.bioEnabled = true;
+      saveState();
+      showToast('Вход по отпечатку пальца активирован');
+    } else {
+      state.bioEnabled = false;
+      saveState();
+      showToast('Отпечаток пальца отключён');
+    }
+  });
+
+  // Экран блокировки
+  var enteredPin = '';
+  function updateDots() {
+    var dots = document.querySelectorAll('#pin-dots .dot');
+    dots.forEach(function(d, idx) {
+      if (idx < enteredPin.length) d.classList.add('filled');
+      else d.classList.remove('filled');
+    });
+  }
+
+  function triggerBiometric() {
+    if (!state.bioEnabled) { showToast('Биометрия не включена в настройках'); return; }
+    if (window.PublicKeyCredential) {
+      var challenge = new Uint8Array(16);
+      window.crypto.getRandomValues(challenge);
+      navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: { name: 'КэшПлюс' },
+          user: { id: new Uint8Array([1,2,3,4]), name: 'user@keshplus', displayName: 'Владелец' },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 30000
+        }
+      }).then(function() {
+        document.getElementById('lock-screen').classList.remove('show');
+        showToast('Вход по отпечатку выполнен');
+      }).catch(function() {
+        showToast('Используйте PIN-код для входа');
+      });
+    } else {
+      showToast('Браузер не поддерживает WebAuthn — введите PIN');
     }
   }
 
-  // Limits
-  function saveLimit() {
-    var cat = document.getElementById('limCat').value;
-    var val = parseFloat(document.getElementById('limAmount').value);
-    if (!val || val <= 0) { delete state.limits[cat]; }
-    else { state.limits[cat] = val; }
-    document.getElementById('limAmount').value = '';
-    saveState();
-    renderAll();
+  function openLockScreen() {
+    if (!state.pinEnabled || !state.pinCode) return;
+    enteredPin = '';
+    updateDots();
+    document.getElementById('lock-screen').classList.add('show');
+    if (state.bioEnabled) { setTimeout(triggerBiometric, 300); }
   }
 
-  // Subscriptions
-  function addSub() {
-    var name = document.getElementById('subName').value.trim();
-    var price = parseFloat(document.getElementById('subPrice').value);
-    var day = parseInt(document.getElementById('subDay').value, 10) || 1;
-    if (!name || !price || price <= 0) { alert('Укажите название и сумму подписки'); return; }
-    state.subs.push({ id: Date.now(), name: name, price: price, day: Math.min(31, Math.max(1, day)) });
-    document.getElementById('subName').value = '';
-    document.getElementById('subPrice').value = '';
-    document.getElementById('subDay').value = '';
-    saveState();
-    renderAll();
+  document.getElementById('btn-lock-now').addEventListener('click', openLockScreen);
+  document.getElementById('btn-bio-unlock').addEventListener('click', triggerBiometric);
+
+  document.querySelectorAll('.num-btn[data-n]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (enteredPin.length >= 4) return;
+      enteredPin += b.getAttribute('data-n');
+      updateDots();
+      if (enteredPin.length === 4) {
+        if (enteredPin === state.pinCode) {
+          document.getElementById('lock-screen').classList.remove('show');
+          enteredPin = '';
+        } else {
+          showToast('Неверный PIN-код');
+          enteredPin = '';
+          setTimeout(updateDots, 250);
+        }
+      }
+    });
+  });
+
+  document.getElementById('btn-pin-del').addEventListener('click', function() {
+    enteredPin = enteredPin.slice(0, -1);
+    updateDots();
+  });
+
+  if (state.pinEnabled && state.pinCode) { openLockScreen(); }
+
+  // --- ОТРИСОВКА ВСЕХ СПИСКОВ ---
+  function renderAll() {
+    // Статистика
+    var totalSpent = state.txs.reduce(function(s, t) { return s + t.amount; }, 0);
+    var totalCb = Math.round(state.txs.reduce(function(s, t) { return s + t.cb; }, 0) * 100) / 100;
+    document.getElementById('stat-spent').textContent = totalSpent.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('stat-cb').textContent = '+' + totalCb.toLocaleString('ru-RU') + ' ₽';
+
+    // Селект карт
+    var sel = document.getElementById('inp-card');
+    sel.innerHTML = '';
+    state.cards.forEach(function(c) {
+      var opt = document.createElement('option');
+      opt.value = c.name;
+      opt.textContent = c.name + ' (' + c.pct + '%)';
+      sel.appendChild(opt);
+    });
+    updateBestCardTip();
+
+    // История покупок
+    var txList = document.getElementById('tx-list');
+    if (!state.txs.length) {
+      txList.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Пока нет операций. Добавьте первую покупку выше!</div>';
+    } else {
+      txList.innerHTML = state.txs.map(function(t) {
+        return '<div class="list-item">' +
+          '<div><div class="item-title">' + t.note + '</div><div class="item-sub">' + t.cat + ' • ' + t.card + ' • ' + t.date + '</div></div>' +
+          '<div class="item-right"><div class="item-amount">-' + t.amount + ' ₽</div><div class="item-cb">+' + t.cb + ' ₽ (' + t.pct + '%)</div></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Лимиты
+    var limList = document.getElementById('limits-list');
+    var cats = Object.keys(state.limits);
+    if (!cats.length) {
+      limList.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Лимиты пока не заданы.</div>';
+    } else {
+      limList.innerHTML = cats.map(function(cat) {
+        var limit = state.limits[cat];
+        var spent = state.txs.filter(function(t) { return t.cat === cat; }).reduce(function(s, t) { return s + t.amount; }, 0);
+        var pct = Math.min(100, Math.round((spent / limit) * 100));
+        var cls = spent > limit ? 'over' : (pct >= 75 ? 'warn' : '');
+        return '<div style="margin-bottom:14px;">' +
+          '<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">' +
+            '<span>' + cat + '</span><span>' + spent + ' / ' + limit + ' ₽ (' + Math.round((spent/limit)*100) + '%)</span>' +
+          '</div>' +
+          '<div class="progress-wrap"><div class="progress-bar ' + cls + '" style="width:' + pct + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Подписки
+    var subM = state.subs.reduce(function(s, x) { return s + x.price; }, 0);
+    document.getElementById('sub-month-total').textContent = subM.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('sub-year-total').textContent = (subM * 12).toLocaleString('ru-RU') + ' ₽';
+    var subsList = document.getElementById('subs-list');
+    if (!state.subs.length) {
+      subsList.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Нет активных подписок.</div>';
+    } else {
+      subsList.innerHTML = state.subs.map(function(s) {
+        return '<div class="list-item">' +
+          '<div><div class="item-title">' + s.name + '</div><div class="item-sub">Списание ' + s.day + '-го числа каждого месяца</div></div>' +
+          '<div style="display:flex; align-items:center; gap:8px;">' +
+            '<span class="item-amount">' + s.price + ' ₽</span>' +
+            '<button class="btn btn-primary btn-sm" onclick="window.paySub(' + s.id + ')">Списать</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Копилка
+    var goalPct = Math.min(100, Math.round((totalCb / state.goal.target) * 100));
+    document.getElementById('goal-box').innerHTML =
+      '<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">' +
+        '<span>Цель: ' + state.goal.name + '</span><span>' + totalCb + ' / ' + state.goal.target + ' ₽ (' + goalPct + '%)</span>' +
+      '</div>' +
+      '<div class="progress-wrap"><div class="progress-bar" style="width:' + goalPct + '%"></div></div>';
+
+    // Карты
+    var cardsList = document.getElementById('cards-list');
+    cardsList.innerHTML = state.cards.map(function(c) {
+      return '<div class="list-item">' +
+        '<div><div class="item-title">' + c.name + '</div><div class="item-sub">Категория: ' + c.cat + '</div></div>' +
+        '<div style="display:flex; align-items:center; gap:8px;">' +
+          '<span class="item-cb">' + c.pct + '%</span>' +
+          '<button class="btn btn-danger btn-sm" onclick="window.delCard(' + c.id + ')">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
   }
 
-  function paySubNow(id) {
-    var sub = state.subs.find(function(s) { return s.id === id; });
+  window.paySub = function(id) {
+    var sub = state.subs.find(function(x) { return x.id === id; });
     if (!sub) return;
-    state.expenses.unshift({
+    state.txs.unshift({
       id: Date.now(),
-      cat: 'Другое',
       amount: sub.price,
-      cb: 0,
+      cat: 'Подписки',
+      card: 'Автосписание',
+      pct: 1,
+      cb: Math.round(sub.price * 0.01 * 100) / 100,
       note: 'Подписка: ' + sub.name,
       date: new Date().toLocaleDateString('ru-RU')
     });
     saveState();
     renderAll();
-    alert('Платёж «' + sub.name + '» на ' + sub.price + ' ₽ добавлен в расходы!');
-  }
+    showToast('Подписка «' + sub.name + '» списана в расходы');
+  };
 
-  function deleteSub(id) {
-    state.subs = state.subs.filter(function(s) { return s.id !== id; });
-    saveState();
-    renderAll();
-  }
-
-  // Cards & Goal
-  function addBankCard() {
-    var name = document.getElementById('cardName').value.trim();
-    var cat = document.getElementById('cardCat').value;
-    var pct = parseFloat(document.getElementById('cardPct').value);
-    if (!name || !pct || pct <= 0) { alert('Введите название банка и % кэшбэка'); return; }
-    state.cards.push({ id: Date.now(), name: name, cat: cat, pct: pct });
-    document.getElementById('cardName').value = '';
-    document.getElementById('cardPct').value = '';
-    saveState();
-    renderAll();
-  }
-
-  function deleteBankCard(id) {
+  window.delCard = function(id) {
     state.cards = state.cards.filter(function(c) { return c.id !== id; });
     saveState();
     renderAll();
-  }
+    showToast('Карта удалена');
+  };
 
-  function saveGoal() {
-    var t = document.getElementById('goalTitleInput').value.trim();
-    var v = parseFloat(document.getElementById('goalTargetInput').value);
-    if (t) state.goal.title = t;
-    if (v && v > 0) state.goal.target = v;
-    document.getElementById('goalTitleInput').value = '';
-    document.getElementById('goalTargetInput').value = '';
-    saveState();
-    renderAll();
-  }
-
-  // CashBot
-  function addBotMessage(text) {
-    var box = document.getElementById('chatBox');
-    var div = document.createElement('div');
-    div.className = 'msg bot';
-    div.textContent = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function sendCustomBot() {
-    var inp = document.getElementById('botInput');
-    var q = inp.value.trim();
-    if (!q) return;
-    inp.value = '';
-    askBot(q);
-  }
-
-  function askBot(q) {
-    var box = document.getElementById('chatBox');
-    var u = document.createElement('div');
-    u.className = 'msg user';
-    u.textContent = q;
-    box.appendChild(u);
-
-    var total = 0, totalCb = 0, byCat = {};
-    for (var i = 0; i < state.expenses.length; i++) {
-      var e = state.expenses[i];
-      total += e.amount;
-      totalCb += e.cb;
-      byCat[e.cat] = (byCat[e.cat] || 0) + e.amount;
-    }
-    var topCat = 'нет данных', topVal = 0;
-    for (var k in byCat) {
-      if (byCat[k] > topVal) { topVal = byCat[k]; topCat = k; }
-    }
-    var subMonth = state.subs.reduce(function(s, x) { return s + x.price; }, 0);
-    var ql = q.toLowerCase();
-    var ans = '';
-
-    if (ql.indexOf('больше') !== -1 || ql.indexOf('категор') !== -1) {
-      ans = total === 0
-        ? 'Пока трат нет — добавь первую покупку на главной вкладке, и я разберу статистику!'
-        : 'Главная статья расходов — «' + topCat + '» (' + topVal.toFixed(0) + ' ₽, это ' + Math.round(topVal / total * 100) + '% всех трат). Если сократить её на 20%, сэкономишь ' + Math.round(topVal * 0.2 * 12) + ' ₽ за год.';
-    } else if (ql.indexOf('прогноз') !== -1 || ql.indexOf('месяц') !== -1) {
-      var day = new Date().getDate();
-      var avg = total / Math.max(1, day);
-      ans = 'Средний расход в день: ' + Math.round(avg) + ' ₽. При таком темпе к концу месяца набежит около ' + Math.round(avg * 30) + ' ₽ (плюс подписки ' + subMonth + ' ₽).';
-    } else if (ql.indexOf('подпис') !== -1 || ql.indexOf('лимит') !== -1) {
-      ans = 'Активных подписок: ' + state.subs.length + ' шт. на сумму ' + subMonth + ' ₽/мес (' + (subMonth * 12) + ' ₽/год). Проверь вкладку «Подписки», чтобы отключить ненужные.';
-    } else if (ql.indexOf('копил') !== -1 || ql.indexOf('цель') !== -1) {
-      var left = Math.max(0, state.goal.target - totalCb);
-      ans = 'На цель «' + state.goal.title + '» кэшбэком уже собрано ' + totalCb.toFixed(0) + ' ₽. Осталось ' + left.toFixed(0) + ' ₽ — чаще оплачивай покупки картами с повышенным % из вкладки «Ещё»!';
-    } else {
-      ans = 'Сводка: потрачено ' + total.toFixed(0) + ' ₽, кэшбэк ' + totalCb.toFixed(0) + ' ₽, подписки ' + subMonth + ' ₽/мес. Топ-категория: «' + topCat + '».';
-    }
-    setTimeout(function() { addBotMessage(ans); }, 180);
-  }
-
-  // Export CSV
-  function exportCsv() {
-    if (state.expenses.length === 0) { alert('Список расходов пуст'); return; }
-    var csv = 'Дата;Категория;Сумма;Кэшбэк;Комментарий
-';
-    state.expenses.forEach(function(e) {
-      csv += e.date + ';' + e.cat + ';' + e.amount + ';' + e.cb + ';' + (e.note || '') + '
-';
-    });
-    var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'keshplus_report.csv';
-    a.click();
-  }
-
-  // Security: PIN & Biometrics
-  var enteredPin = '';
-  function initSecurity() {
-    document.getElementById('pinToggle').checked = state.pinEnabled;
-    document.getElementById('bioToggle').checked = state.bioEnabled;
-    document.getElementById('pinSetupBox').style.display = state.pinEnabled ? 'block' : 'none';
-    document.getElementById('lockNowBtn').style.display = (state.pinEnabled || state.bioEnabled) ? 'flex' : 'none';
-    if (state.pinEnabled || state.bioEnabled) {
-      lockApp();
-    }
-  }
-
-  function onPinToggle() {
-    var checked = document.getElementById('pinToggle').checked;
-    if (checked) {
-      document.getElementById('pinSetupBox').style.display = 'block';
-      if (!state.pinCode) {
-        alert('Введите 4 цифры PIN-кода ниже и нажмите «Сохранить»');
-      } else {
-        state.pinEnabled = true;
-        saveState();
-        document.getElementById('lockNowBtn').style.display = 'flex';
-      }
-    } else {
-      state.pinEnabled = false;
-      document.getElementById('pinSetupBox').style.display = 'none';
-      saveState();
-      document.getElementById('lockNowBtn').style.display = state.bioEnabled ? 'flex' : 'none';
-    }
-  }
-
-  function savePinCode() {
-    var val = document.getElementById('newPinInput').value.trim();
-    if (!/^\d{4}$/.test(val)) { alert('PIN-код должен состоять ровно из 4 цифр'); return; }
-    state.pinCode = val;
-    state.pinEnabled = true;
-    document.getElementById('newPinInput').value = '';
-    saveState();
-    document.getElementById('lockNowBtn').style.display = 'flex';
-    alert('PIN-код сохранён и включён!');
-  }
-
-  function onBioToggle() {
-    var checked = document.getElementById('bioToggle').checked;
-    if (!checked) {
-      state.bioEnabled = false;
-      saveState();
-      document.getElementById('lockNowBtn').style.display = state.pinEnabled ? 'flex' : 'none';
-      return;
-    }
-    if (!window.PublicKeyCredential) {
-      alert('Ваш браузер не поддерживает вход по отпечатку пальца');
-      document.getElementById('bioToggle').checked = false;
-      return;
-    }
-    var challenge = new Uint8Array(32);
-    window.crypto.getRandomValues(challenge);
-    var userId = new Uint8Array(16);
-    window.crypto.getRandomValues(userId);
-    navigator.credentials.create({
-      publicKey: {
-        challenge: challenge,
-        rp: { name: 'КэшПлюс' },
-        user: { id: userId, name: 'user@keshplus', displayName: 'Владелец КэшПлюс' },
-        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
-        timeout: 60000
-      }
-    }).then(function(cred) {
-      var rawId = btoa(String.fromCharCode.apply(null, new Uint8Array(cred.rawId)));
-      localStorage.setItem('kp_bio_cred', rawId);
-      state.bioEnabled = true;
-      saveState();
-      document.getElementById('lockNowBtn').style.display = 'flex';
-      alert('Отпечаток пальца успешно привязан!');
-    }).catch(function() {
-      document.getElementById('bioToggle').checked = false;
-      alert('Не удалось привязать отпечаток пальца (убедитесь, что на телефоне настроен отпечаток и сайт открыт по https)');
-    });
-  }
-
-  function lockApp() {
-    enteredPin = '';
-    updatePinDots();
-    document.getElementById('bioUnlockBtn').style.visibility = state.bioEnabled ? 'visible' : 'hidden';
-    document.getElementById('lockScreen').style.display = 'flex';
-    if (state.bioEnabled) {
-      setTimeout(unlockBiometric, 300);
-    }
-  }
-
-  function unlockBiometric() {
-    var savedId = localStorage.getItem('kp_bio_cred');
-    if (!savedId || !window.PublicKeyCredential) return;
-    var bin = atob(savedId);
-    var credBytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) credBytes[i] = bin.charCodeAt(i);
-    var challenge = new Uint8Array(32);
-    window.crypto.getRandomValues(challenge);
-    navigator.credentials.get({
-      publicKey: {
-        challenge: challenge,
-        allowCredentials: [{ type: 'public-key', id: credBytes }],
-        userVerification: 'required',
-        timeout: 60000
-      }
-    }).then(function() {
-      document.getElementById('lockScreen').style.display = 'none';
-    }).catch(function(){});
-  }
-
-  function pressPin(d) {
-    if (enteredPin.length >= 4) return;
-    enteredPin += d;
-    updatePinDots();
-    if (enteredPin.length === 4) {
-      if (enteredPin === state.pinCode) {
-        document.getElementById('lockScreen').style.display = 'none';
-      } else {
-        document.getElementById('lockHint').textContent = 'Неверный PIN-код, попробуйте снова';
-        document.getElementById('lockHint').style.color = 'var(--danger)';
-        setTimeout(function() {
-          enteredPin = '';
-          updatePinDots();
-          document.getElementById('lockHint').textContent = 'Введите 4-значный PIN-код';
-          document.getElementById('lockHint').style.color = 'var(--muted)';
-        }, 600);
-      }
-    }
-  }
-
-  function clearPin() {
-    enteredPin = enteredPin.slice(0, -1);
-    updatePinDots();
-  }
-
-  function updatePinDots() {
-    var dots = document.querySelectorAll('.pin-dot');
-    for (var i = 0; i < dots.length; i++) {
-      if (i < enteredPin.length) dots[i].classList.add('filled');
-      else dots[i].classList.remove('filled');
-    }
-  }
-
-  // Render All
-  function renderAll() {
-    var total = 0, totalCb = 0, byCat = {};
-    var expHtml = '';
-    for (var i = 0; i < state.expenses.length; i++) {
-      var e = state.expenses[i];
-      total += e.amount;
-      totalCb += e.cb;
-      byCat[e.cat] = (byCat[e.cat] || 0) + e.amount;
-      expHtml += '<div class="item-row"><div><div class="item-main">' + e.cat + (e.note ? ' · ' + e.note : '') + '</div><div class="item-sub">' + e.date + ' · Кэшбэк +' + e.cb.toFixed(0) + ' ₽</div></div><div class="row"><strong style="font-size:15px;">-' + e.amount.toFixed(0) + ' ₽</strong><button class="icon-btn" style="width:30px;height:30px;font-size:14px;" onclick="deleteExpense(' + e.id + ')">✕</button></div></div>';
-    }
-    document.getElementById('totalSpent').textContent = total.toFixed(0) + ' ₽';
-    document.getElementById('totalCashback').textContent = '+' + totalCb.toFixed(0) + ' ₽';
-    document.getElementById('expenseList').innerHTML = expHtml || '<div class="item-sub">Пока нет операций</div>';
-
-    // Limits
-    var cats = ['Продукты', 'Кафе и еда', 'Транспорт', 'Шопинг', 'Развлечения', 'Другое'];
-    var limHtml = '';
-    for (var c = 0; c < cats.length; c++) {
-      var catName = cats[c];
-      var spent = byCat[catName] || 0;
-      var lim = state.limits[catName] || 0;
-      if (spent === 0 && lim === 0) continue;
-      var pct = lim > 0 ? Math.min(100, Math.round(spent / lim * 100)) : 0;
-      var cls = pct >= 100 ? 'danger' : (pct >= 75 ? 'warn' : '');
-      limHtml += '<div style="margin-bottom:14px;"><div class="row" style="justify-content:space-between;"><span class="item-main">' + catName + '</span><span class="item-sub">' + spent.toFixed(0) + ' ₽' + (lim > 0 ? ' / ' + lim + ' ₽ (' + pct + '%)' : ' (без лимита)') + '</span></div>' + (lim > 0 ? '<div class="progress-bg"><div class="progress-fill ' + cls + '" style="width:' + pct + '%"></div></div>' : '') + '</div>';
-    }
-    document.getElementById('limitsList').innerHTML = limHtml || '<div class="item-sub">Задайте лимиты выше или добавьте расходы</div>';
-
-    // Subs
-    var subM = 0, subHtml = '';
-    var today = new Date().getDate();
-    for (var s = 0; s < state.subs.length; s++) {
-      var sb = state.subs[s];
-      subM += sb.price;
-      var diff = sb.day >= today ? (sb.day - today) : (30 - today + sb.day);
-      subHtml += '<div class="item-row"><div><div class="item-main">' + sb.name + '</div><div class="item-sub">' + sb.price + ' ₽/мес · Списание ' + sb.day + '-го (через ' + diff + ' дн.)</div></div><div class="row"><button class="btn btn-secondary btn-sm" onclick="paySubNow(' + sb.id + ')">Списать</button><button class="icon-btn" style="width:30px;height:30px;font-size:14px;" onclick="deleteSub(' + sb.id + ')">✕</button></div></div>';
-    }
-    document.getElementById('subsMonth').textContent = subM.toFixed(0) + ' ₽';
-    document.getElementById('subsYear').textContent = (subM * 12).toFixed(0) + ' ₽';
-    document.getElementById('subsList').innerHTML = subHtml || '<div class="item-sub">Подписок пока нет</div>';
-
-    // Cards
-    var cardsHtml = '';
-    for (var k = 0; k < state.cards.length; k++) {
-      var crd = state.cards[k];
-      cardsHtml += '<div class="item-row"><div><div class="item-main">💳 ' + crd.name + '</div><div class="item-sub">' + crd.cat + ' — ' + crd.pct + '%</div></div><button class="icon-btn" style="width:30px;height:30px;font-size:14px;" onclick="deleteBankCard(' + crd.id + ')">✕</button></div>';
-    }
-    document.getElementById('cardsList').innerHTML = cardsHtml || '<div class="item-sub">Карты не добавлены</div>';
-
-    // Goal
-    var gPct = Math.min(100, Math.round(totalCb / Math.max(1, state.goal.target) * 100));
-    document.getElementById('goalInfo').textContent = state.goal.title + ': ' + totalCb.toFixed(0) + ' ₽ из ' + state.goal.target + ' ₽ (' + gPct + '%)';
-    document.getElementById('goalBar').style.width = gPct + '%';
-
-    updateCardTip();
-  }
-
-  applyTheme();
   renderAll();
-  initSecurity();
+})();
 </script>
 </body>
 </html>
