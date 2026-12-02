@@ -1,0 +1,19 @@
+{
+  "name": "КэшПлюс — Учёт расходов и выгода",
+  "short_name": "КэшПлюс",
+  "description": "Бесплатный трекер личных расходов с умным подбором выгодных условий кэшбэка и контролем бюджета.",
+  "start_url": "/KeshPlus/index.html",
+  "scope": "/KeshPlus/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090f0d",
+  "theme_color": "#090f0d",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
