@@ -3,75 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#06130e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="КэшПлюс" />
-  <title>КэшПлюс — Умный учёт и выгода</title>
-  <link id="dynamic-manifest" rel="manifest" />
-  <link id="apple-icon" rel="apple-touch-icon" />
+  <meta name="theme-color" content="#061412" />
+  <title>КэшПлюс — Учёт и выгода</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg-main: #06130e;
-      --bg-card: #0d2119;
-      --bg-card-elevated: #142f24;
-      --text-primary: #f0fdf4;
-      --text-secondary: #86efac;
-      --text-muted: #6ee7b799;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --gold: #fbbf24;
-      --border: rgba(16, 185, 129, 0.16);
-      --danger: #f87171;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --bg-color: #061412;
+      --card-bg: #0c221e;
+      --card-border: rgba(16, 185, 129, 0.16);
+      --text-main: #f0fdf4;
+      --text-muted: #86efac;
+      --text-dim: #6ee7b7;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --input-bg: #081a17;
     }
 
     body.light-theme {
-      --bg-main: #f0fdf4;
-      --bg-card: #ffffff;
-      --bg-card-elevated: #ecfdf5;
-      --text-primary: #064e3b;
-      --text-secondary: #047857;
-      --text-muted: #6b7280;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --gold: #d97706;
-      --border: rgba(5, 150, 105, 0.15);
-      --danger: #ef4444;
-      --shadow: 0 8px 24px rgba(6, 78, 59, 0.08);
+      --bg-color: #f0fdf4;
+      --card-bg: #ffffff;
+      --card-border: rgba(16, 185, 129, 0.25);
+      --text-main: #064e3b;
+      --text-muted: #047857;
+      --text-dim: #6b7280;
+      --input-bg: #ecfdf5;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
+      background-color: var(--bg-color);
+      color: var(--text-main);
       padding-bottom: 92px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s, color 0.25s;
     }
 
-    .header {
+    .app-bar {
+      background: rgba(6, 20, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(6, 19, 14, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      border-bottom: 1px solid var(--card-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    body.light-theme .header {
-      background: rgba(240, 253, 244, 0.88);
+    body.light-theme .app-bar {
+      background: rgba(255, 255, 255, 0.92);
     }
 
     .brand {
@@ -81,55 +71,52 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      position: relative;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.3px;
     }
 
     .brand-title span {
-      color: var(--accent);
+      color: #10b981;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
     .theme-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--gold);
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 16px;
       cursor: pointer;
     }
 
     .container {
       padding: 16px;
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
     }
 
     .screen {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.25s ease;
     }
 
     .screen.active {
@@ -142,15 +129,15 @@
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
 
-    .balance-top {
+    .balance-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -159,74 +146,69 @@
 
     .balance-label {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
-    .limit-pill {
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+    .limit-badge {
       font-size: 12px;
-      font-weight: 600;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
       padding: 4px 10px;
       border-radius: 20px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .balance-value {
+    .total-amount {
       font-size: 36px;
       font-weight: 800;
       letter-spacing: -1px;
       margin-bottom: 14px;
     }
 
-    .budget-bar-wrap {
-      margin-bottom: 14px;
+    .limit-bar-wrap {
+      margin-bottom: 16px;
     }
 
-    .budget-meta {
+    .limit-info {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-dim);
       margin-bottom: 6px;
     }
 
     .progress-track {
       height: 8px;
-      background: var(--bg-card-elevated);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
       overflow: hidden;
+      display: flex;
     }
 
-    .progress-fill {
+    body.light-theme .progress-track {
+      background: #d1fae5;
+    }
+
+    .limit-fill {
       height: 100%;
       background: linear-gradient(90deg, #10b981, #34d399);
       border-radius: 99px;
-      transition: width 0.35s ease, background 0.35s ease;
+      transition: width 0.35s ease;
     }
 
-    .progress-fill.warning {
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-    }
-
-    .progress-fill.danger {
-      background: linear-gradient(90deg, #ef4444, #f87171);
+    .limit-fill.warning {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
     }
 
     .cat-bar {
-      display: flex;
       height: 10px;
       border-radius: 99px;
       overflow: hidden;
-      background: var(--bg-card-elevated);
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
       margin-bottom: 12px;
       gap: 2px;
-    }
-
-    .cat-seg {
-      height: 100%;
-      transition: width 0.35s ease;
     }
 
     .cat-legend {
@@ -238,9 +220,11 @@
 
     .legend-item {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      color: var(--text-muted);
+      justify-content: space-between;
+      background: var(--input-bg);
+      padding: 6px 10px;
+      border-radius: 10px;
     }
 
     .dot {
@@ -251,8 +235,9 @@
       margin-right: 6px;
     }
 
+    /* Умный рекламный блок */
     .promo-card {
-      background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
+      background: linear-gradient(135deg, #065f46 0%, #064e3b 55%, #022c22 100%);
       border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 20px;
       padding: 18px;
@@ -262,29 +247,21 @@
       overflow: hidden;
     }
 
-    .promo-card::after {
-      content: '+';
-      position: absolute;
-      right: -12px;
-      top: -26px;
-      font-size: 130px;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.04);
-      pointer-events: none;
+    .promo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
     .promo-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      border-radius: 20px;
     }
 
     .promo-title {
@@ -301,150 +278,138 @@
       line-height: 1.45;
     }
 
-    .promo-cta {
+    .promo-btn {
       display: block;
       width: 100%;
-      background: linear-gradient(90deg, #10b981, #059669);
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
       color: #ffffff;
       text-align: center;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
       padding: 13px;
-      border-radius: 13px;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
     }
 
     .erid-text {
       font-size: 10px;
-      color: rgba(209, 250, 229, 0.5);
-      text-align: right;
+      color: rgba(209, 250, 229, 0.55);
       margin-top: 8px;
+      text-align: right;
     }
 
+    /* Выбор категории плитками */
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin-bottom: 12px;
     }
 
     .cat-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
 
     .cat-tile {
-      background: var(--bg-card-elevated);
+      background: var(--input-bg);
       border: 1.5px solid transparent;
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
+      transition: all 0.15s;
     }
 
     .cat-tile.selected {
-      border-color: var(--accent);
+      border-color: #10b981;
       background: rgba(16, 185, 129, 0.14);
     }
 
-    .input-box {
+    .quick-amounts {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     input {
       width: 100%;
       padding: 13px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-elevated);
-      color: var(--text-primary);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-main);
       font-size: 16px;
       outline: none;
     }
 
     input:focus {
-      border-color: var(--accent);
+      border-color: #10b981;
     }
 
-    .quick-chips {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-    }
-
-    .chip {
-      flex: 1;
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-elevated);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-submit {
+    .btn-add {
       width: 100%;
       padding: 14px;
       border-radius: 14px;
       border: none;
-      background: var(--accent);
+      background: linear-gradient(90deg, #10b981, #059669);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .tx-item {
+    /* История */
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .clear-link {
+      font-size: 12px;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tx-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--card-border);
     }
 
-    .tx-item:last-child {
+    .tx-row:last-child {
       border-bottom: none;
-    }
-
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .tx-ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--bg-card-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    .tx-name {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .tx-sub {
-      font-size: 12px;
-      color: var(--text-muted);
     }
 
     .tx-right {
@@ -453,147 +418,131 @@
       gap: 10px;
     }
 
-    .tx-sum {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
     .del-btn {
-      background: none;
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
       border: none;
-      color: var(--text-muted);
-      font-size: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 14px;
       cursor: pointer;
-      padding: 4px;
     }
 
+    /* Витрина карт */
     .bank-card {
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 14px;
       color: #ffffff;
       position: relative;
-      box-shadow: var(--shadow);
-    }
-
-    .bank-gold {
-      background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
-      border: 1px solid rgba(251, 191, 36, 0.35);
     }
 
     .bank-emerald {
-      background: linear-gradient(135deg, #065f46 0%, #022c22 100%);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: linear-gradient(135deg, #059669 0%, #064e3b 100%);
     }
 
-    .bank-slate {
+    .bank-gold {
+      background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+    }
+
+    .bank-dark {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
-    .badge-row {
-      display: flex;
-      gap: 6px;
+    .card-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
-    .mini-badge {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
+    .privacy-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-dim);
     }
 
-    .privacy-link {
-      display: block;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-top: 20px;
+    .privacy-footer span {
       text-decoration: underline;
       cursor: pointer;
     }
 
+    /* Модальное окно политики */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.75);
-      z-index: 100;
+      z-index: 50;
       padding: 20px;
       align-items: center;
       justify-content: center;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
-
     .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 20px;
-      max-width: 460px;
+      max-width: 420px;
       max-height: 80vh;
       overflow-y: auto;
-      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
+    /* Нижняя панель */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(6, 19, 14, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      background: rgba(6, 20, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
       display: flex;
       justify-content: space-around;
       padding: 10px 0 16px;
+      z-index: 30;
     }
 
     body.light-theme .bottom-nav {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
     }
 
-    .nav-item {
+    .nav-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-dim);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .nav-ico {
-      font-size: 20px;
+    .nav-btn.active {
+      color: #10b981;
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
+  <div class="app-bar">
     <div class="brand">
       <div class="brand-icon">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-          <rect x="8" y="16" width="44" height="34" rx="8" fill="#10B981"/>
-          <path d="M8 24C8 19.5817 11.5817 16 16 16H44C48.4183 16 52 19.5817 52 24V27H8V24Z" fill="#059669"/>
-          <rect x="36" y="28" width="18" height="12" rx="4" fill="#064E3B"/>
-          <circle cx="42" cy="34" r="2.5" fill="#FBBF24"/>
-          <circle cx="50" cy="16" r="11" fill="#FBBF24" stroke="#06130E" stroke-width="3"/>
-          <path d="M50 11V21M45 16H55" stroke="#06130E" stroke-width="2.8" stroke-linecap="round"/>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="5" width="20" height="14" rx="3" stroke="#ffffff" stroke-width="2.2"/>
+          <path d="M16 12H22" stroke="#fcd34d" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="12" r="1.5" fill="#fcd34d"/>
         </svg>
       </div>
       <div>
@@ -602,242 +551,207 @@
       </div>
     </div>
     <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
-  </header>
+  </div>
 
-  <main class="container">
-    <section id="tab-home" class="screen active">
+  <div class="container">
+    <!-- ЭКРАН 1: РАСХОДЫ -->
+    <div id="screen-home" class="screen active">
       <div class="card">
-        <div class="balance-top">
-          <span class="balance-label">Расходы в этом месяце</span>
-          <button class="limit-pill" onclick="changeLimit()" id="limitBtn">Лимит: 50 000 ₽ ✎</button>
+        <div class="balance-header">
+          <span class="balance-label">Расходы за месяц</span>
+          <span class="limit-badge" onclick="changeLimit()">Лимит: <b id="limitDisplay">50 000 ₽</b> ✎</span>
         </div>
-        <div class="balance-value" id="totalSpent">0 ₽</div>
+        <div class="total-amount" id="totalAmount">0 ₽</div>
 
-        <div class="budget-bar-wrap">
-          <div class="budget-meta">
-            <span id="budgetPct">Использовано 0%</span>
-            <span id="budgetLeft">Осталось 50 000 ₽</span>
+        <div class="limit-bar-wrap">
+          <div class="limit-info">
+            <span id="limitPercentText">Использовано 0%</span>
+            <span id="limitLeftText">Осталось: 50 000 ₽</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" id="budgetFill" style="width: 0%"></div>
+            <div class="limit-fill" id="limitFill" style="width: 0%;"></div>
           </div>
         </div>
 
-        <div class="cat-bar">
-          <div class="cat-seg" id="seg-supermarkets" style="width: 25%; background: #10b981;"></div>
-          <div class="cat-seg" id="seg-cafes" style="width: 25%; background: #f59e0b;"></div>
-          <div class="cat-seg" id="seg-taxi" style="width: 25%; background: #3b82f6;"></div>
-          <div class="cat-seg" id="seg-marketplaces" style="width: 25%; background: #a855f7;"></div>
-        </div>
-
-        <div class="cat-legend">
-          <div class="legend-item"><span><i class="dot" style="background:#10b981"></i>Продукты</span><strong id="pct-supermarkets">0%</strong></div>
-          <div class="legend-item"><span><i class="dot" style="background:#f59e0b"></i>Кафе и еда</span><strong id="pct-cafes">0%</strong></div>
-          <div class="legend-item"><span><i class="dot" style="background:#3b82f6"></i>Такси и АЗС</span><strong id="pct-taxi">0%</strong></div>
-          <div class="legend-item"><span><i class="dot" style="background:#a855f7"></i>Шопинг</span><strong id="pct-marketplaces">0%</strong></div>
-        </div>
+        <div class="cat-bar" id="catBar"></div>
+        <div class="cat-legend" id="catLegend"></div>
       </div>
 
+      <!-- Умная рекомендация -->
       <div class="promo-card">
-        <div class="promo-tag">💎 ВЫГОДА ОТ КЭШПЛЮС</div>
-        <div class="promo-title" id="promoTitle">Возвращайте до 3 000 ₽ кэшбэком каждый месяц</div>
-        <div class="promo-desc" id="promoDesc">Записывайте повседневные покупки, а система подберёт карту с максимальным возвратом рублей.</div>
-        <a href="https://example.com/default" target="_blank" class="promo-cta" id="promoCta">Оформить бесплатную карту →</a>
+        <div class="promo-top">
+          <span class="promo-tag" id="promoTag">💡 Умный совет</span>
+        </div>
+        <div class="promo-title" id="promoTitle">Возвращайте до 5% за все покупки</div>
+        <div class="promo-desc" id="promoDesc">Запишите ваши расходы ниже, и мы рассчитаем максимальный кэшбэк в рублях.</div>
+        <a href="#" target="_blank" class="promo-btn" id="promoLink">Смотреть выгодную карту →</a>
         <div class="erid-text" id="promoErid">Реклама • erid: ВСТАВЬ_ТОКЕН</div>
       </div>
 
+      <!-- Форма добавления -->
       <div class="card">
         <div class="section-title">Новая трата</div>
-        <div class="cat-grid">
+        <div class="cat-grid" id="catGrid">
           <div class="cat-tile selected" data-cat="supermarkets" onclick="selectCat('supermarkets')">🛒 Супермаркеты</div>
           <div class="cat-tile" data-cat="cafes" onclick="selectCat('cafes')">🍔 Кафе и еда</div>
           <div class="cat-tile" data-cat="taxi" onclick="selectCat('taxi')">🚕 Такси и АЗС</div>
           <div class="cat-tile" data-cat="marketplaces" onclick="selectCat('marketplaces')">📦 Маркетплейсы</div>
         </div>
 
-        <div class="input-box">
-          <input type="number" id="amountInput" placeholder="Сумма, ₽" inputmode="numeric" />
-          <input type="text" id="noteInput" placeholder="Комментарий (например: Пятёрочка)" />
+        <div class="quick-amounts">
+          <button class="chip-btn" onclick="addQuick(500)">+500 ₽</button>
+          <button class="chip-btn" onclick="addQuick(1000)">+1 000 ₽</button>
+          <button class="chip-btn" onclick="addQuick(2500)">+2 500 ₽</button>
+          <button class="chip-btn" onclick="addQuick(5000)">+5 000 ₽</button>
         </div>
 
-        <div class="quick-chips">
-          <button class="chip" onclick="addQuick(500)">+500 ₽</button>
-          <button class="chip" onclick="addQuick(1000)">+1 000 ₽</button>
-          <button class="chip" onclick="addQuick(2500)">+2 500 ₽</button>
-          <button class="chip" onclick="addQuick(5000)">+5 000 ₽</button>
+        <div class="input-stack">
+          <input type="number" id="amountInput" placeholder="Сумма в рублях, ₽" inputmode="numeric" />
+          <input type="text" id="noteInput" placeholder="Комментарий (необязательно, напр. Пятёрочка)" />
         </div>
-
-        <button class="btn-submit" onclick="saveTx()">Добавить расход</button>
+        <button class="btn-add" onclick="addExpense()">Записать расход</button>
       </div>
 
+      <!-- История -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-title" style="margin-bottom:0;">История операций</div>
-          <span style="font-size:12px; color:var(--danger); cursor:pointer;" onclick="clearAll()">Очистить всё</span>
+        <div class="history-top">
+          <span class="section-title" style="margin-bottom:0;">История операций</span>
+          <span class="clear-link" onclick="clearAll()">Очистить всё</span>
         </div>
         <div id="txList"></div>
       </div>
 
-      <span class="privacy-link" onclick="togglePrivacy(true)">Политика конфиденциальности</span>
-    </section>
-
-    <section id="tab-offers" class="screen">
-      <div class="section-title" style="font-size:18px; margin-bottom:14px;">Подборка выгодных сервисов</div>
-
-      <div class="bank-card bank-gold">
-        <div class="badge-row">
-          <span class="mini-badge">🔥 Хит выбора</span>
-          <span class="mini-badge">0 ₽ обслуживание</span>
-        </div>
-        <div class="promo-title">Дебетовая карта с кэшбэком до 5%</div>
-        <div class="promo-desc">Возврат живыми рублями за супермаркеты, аптеки, такси и ЖКХ каждый месяц.</div>
-        <a href="https://example.com/card1" target="_blank" class="promo-cta">Оформить карту онлайн →</a>
-        <div class="erid-text">Реклама. Банк Партнёр • erid: ВСТАВЬ_ТОКЕН</div>
+      <div class="privacy-footer">
+        <span onclick="openPrivacy()">Политика конфиденциальности и условия</span>
       </div>
+    </div>
+
+    <!-- ЭКРАН 2: БОНУСЫ И КАРТЫ -->
+    <div id="screen-offers" class="screen">
+      <div class="section-title" style="font-size: 18px;">Выгодные карты и бонусы</div>
 
       <div class="bank-card bank-emerald">
-        <div class="badge-row">
-          <span class="mini-badge">🎁 Бонус 500 ₽</span>
-          <span class="mini-badge">Доставка от 15 мин</span>
-        </div>
-        <div class="promo-title">Скидка 500 ₽ на первый заказ продуктов</div>
-        <div class="promo-desc">Заказывайте продукты из любимых магазинов с бесплатной доставкой до двери.</div>
-        <a href="https://example.com/food" target="_blank" class="promo-cta">Забрать скидку →</a>
+        <span class="card-badge">🔥 Выбор пользователей</span>
+        <div class="promo-title">Карта с кэшбэком до 5% на супермаркеты</div>
+        <div class="promo-desc">Бесплатное обслуживание навсегда и возврат реальными рублями каждый месяц.</div>
+        <a href="https://example.com/partner1" target="_blank" class="promo-btn" style="background:#ffffff; color:#064e3b;">Оформить бесплатно →</a>
+        <div class="erid-text">Реклама. Банк А • erid: ВСТАВЬ_ТОКЕН</div>
+      </div>
+
+      <div class="bank-card bank-gold">
+        <span class="card-badge">🎁 Бонус на первый заказ</span>
+        <div class="promo-title">Скидка 500 ₽ на доставку продуктов</div>
+        <div class="promo-desc">Быстрая доставка из любимых магазинов прямо до двери по промокоду.</div>
+        <a href="https://example.com/partner2" target="_blank" class="promo-btn" style="background:#ffffff; color:#78350f;">Забрать скидку →</a>
         <div class="erid-text">Реклама. Сервис доставки • erid: ВСТАВЬ_ТОКЕН</div>
       </div>
 
-      <div class="bank-card bank-slate">
-        <div class="badge-row">
-          <span class="mini-badge">📈 До 21% годовых</span>
-          <span class="mini-badge">Снятие без потерь</span>
-        </div>
-        <div class="promo-title">Накопительный счёт с ежедневным доходом</div>
-        <div class="promo-desc">Откройте счёт онлайн за 2 минуты и получайте проценты на остаток каждый день.</div>
-        <a href="https://example.com/deposit" target="_blank" class="promo-cta">Открыть счёт →</a>
-        <div class="erid-text">Реклама. Банк Инвест • erid: ВСТАВЬ_ТОКЕН</div>
+      <div class="bank-card bank-dark">
+        <span class="card-badge">📈 Накопления</span>
+        <div class="promo-title">Накопительный счёт до 21% годовых</div>
+        <div class="promo-desc">Ежедневное начисление процентов на остаток и свободное снятие в любой день.</div>
+        <a href="https://example.com/partner3" target="_blank" class="promo-btn">Открыть счёт онлайн →</a>
+        <div class="erid-text">Реклама. Банк Б • erid: ВСТАВЬ_ТОКЕН</div>
       </div>
-
-      <span class="privacy-link" onclick="togglePrivacy(true)">Политика конфиденциальности</span>
-    </section>
-  </main>
-
-  <div class="modal-overlay" id="privacyModal" onclick="togglePrivacy(false)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 style="margin-bottom:10px;">Политика конфиденциальности «КэшПлюс»</h3>
-      <p style="font-size:13px; line-height:1.5; color:var(--text-muted); margin-bottom:10px;">
-        1. Приложение «КэшПлюс» предназначено для персонального учёта расходов. Все введённые пользователем финансовые записи хранятся исключительно локально в памяти устройства (LocalStorage) и не передаются на внешние серверы.
-      </p>
-      <p style="font-size:13px; line-height:1.5; color:var(--text-muted); margin-bottom:14px;">
-        2. Приложение содержит рекламные и партнёрские предложения финансовых и потребительских сервисов, промаркированные в соответствии с законодательством РФ. Переход по внешним ссылкам осуществляется пользователем добровольно.
-      </p>
-      <button class="btn-submit" onclick="togglePrivacy(false)">Понятно</button>
     </div>
   </div>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <span class="nav-ico">📊</span>
-      <span>Бюджет</span>
+  <!-- Модальное окно Политики конфиденциальности -->
+  <div class="modal-overlay" id="privacyModal" onclick="closePrivacy(event)">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;">Политика конфиденциальности</h3>
+      <p style="margin-bottom:8px;">Приложение «КэшПлюс» предназначено для персонального учёта расходов.</p>
+      <p style="margin-bottom:8px;">1. Все введённые вами финансовые записи сохраняются исключительно локально в памяти вашего устройства (LocalStorage) и не передаются на сторонние серверы.</p>
+      <p style="margin-bottom:12px;">2. В приложении могут отображаться информационные и рекламные предложения финансовых и потребительских сервисов с переходом на официальные сайты партнёров.</p>
+      <button class="btn-add" onclick="document.getElementById('privacyModal').style.display='none'">Понятно</button>
+    </div>
+  </div>
+
+  <!-- Нижняя навигация -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span style="font-size:20px;">📊</span>
+      <span>Расходы</span>
     </button>
-    <button class="nav-item" id="nav-offers" onclick="switchTab('offers')">
-      <span class="nav-ico">🎁</span>
-      <span>Бонусы и карты</span>
+    <button class="nav-btn" id="nav-offers" onclick="switchTab('offers')">
+      <span style="font-size:20px;">💳</span>
+      <span>Карты и бонусы</span>
     </button>
-  </nav>
+  </div>
 
   <script>
     const OFFERS = {
       default: {
-        title: "Возвращайте до 3 000 ₽ кэшбэком каждый месяц",
-        desc: "Записывайте повседневные покупки, а система подберёт карту с максимальным возвратом рублей.",
-        btn: "Оформить бесплатную карту →",
+        tag: "💡 Умный совет",
+        title: "Кэшбэк до 3 000 ₽ в месяц на все покупки",
+        desc: "Оформите бесплатную дебетовую карту с повышенным кэшбэком в рублях.",
+        btn: "Оформить карту бесплатно →",
         url: "https://example.com/default",
         erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
       },
+      limitAlert: {
+        tag: "⚠️ Бюджет на исходе",
+        title: "Запас средств до зарплаты под 0%",
+        desc: "Вы израсходовали более 85% лимита. Оформите карту с беспроцентным периодом до 120 дней.",
+        btn: "Смотреть условия карты →",
+        url: "https://example.com/credit-limit",
+        erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
+      },
       supermarkets: {
-        title: "Много тратите на продукты?",
-        desc: "Вы бы уже вернули +{cb} ₽ с картой, где повышенный кэшбэк 5% в супермаркетах.",
+        tag: "🛒 Выгода на продуктах",
+        title: "Вы бы уже вернули +{cb} ₽ за продукты!",
+        desc: "С картой, где кэшбэк на супермаркеты 5%, ваши покупки в магазинах станут заметно дешевле.",
         btn: "Забрать карту для покупок →",
         url: "https://example.com/supermarkets",
         erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
       },
       cafes: {
-        title: "Любите кафе и доставку еды?",
-        desc: "Ваш потенциальный кэшбэк за заказы еды: +{cb} ₽ реальными рублями.",
-        btn: "Получить карту с кэшбэком 10% →",
+        tag: "🍔 Выгода в кафе",
+        title: "Верните +{cb} ₽ за кафе и доставку",
+        desc: "Оформите карту с кэшбэком до 10% в ресторанах и сервисах доставки готовой еды.",
+        btn: "Получить карту →",
         url: "https://example.com/cafes",
         erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
       },
       taxi: {
-        title: "Экономьте на такси и заправках",
-        desc: "Верните +{cb} ₽ за поездки на авто и такси с топливной кэшбэк-картой.",
+        tag: "🚕 Выгода в поездках",
+        title: "Экономьте +{cb} ₽ на такси и заправках",
+        desc: "Повышенный возврат рублями на АЗС, парковки и поездки на такси каждый месяц.",
         btn: "Оформить авто-карту →",
         url: "https://example.com/taxi",
         erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
       },
       marketplaces: {
-        title: "Часто заказываете на маркетплейсах?",
-        desc: "Вы могли бы сэкономить +{cb} ₽ на шопинге с картой для онлайн-покупок.",
+        tag: "📦 Выгода на шопинге",
+        title: "Кэшбэк +{cb} ₽ за заказы на маркетплейсах",
+        desc: "Покупайте на WB, Ozon и Яндекс Маркете с дополнительным возвратом денег.",
         btn: "Открыть карту для шопинга →",
         url: "https://example.com/marketplaces",
-        erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
-      },
-      overlimit: {
-        title: "Бюджет месяца почти исчерпан!",
-        desc: "Оформите карту рассрочки 0% без переплат, чтобы комфортно дотянуть до зарплаты.",
-        btn: "Посмотреть карту рассрочки →",
-        url: "https://example.com/installment",
         erid: "Реклама • erid: ВСТАВЬ_ТОКЕН"
       }
     };
 
-    const CAT_META = {
-      supermarkets: { name: "Супермаркеты", icon: "🛒" },
-      cafes: { name: "Кафе и еда", icon: "🍔" },
-      taxi: { name: "Такси и АЗС", icon: "🚕" },
-      marketplaces: { name: "Маркетплейсы", icon: "📦" }
+    const CATS = {
+      supermarkets: { name: "Супермаркеты", icon: "🛒", color: "#10b981" },
+      cafes: { name: "Кафе и еда", icon: "🍔", color: "#f59e0b" },
+      taxi: { name: "Такси и АЗС", icon: "🚕", color: "#3b82f6" },
+      marketplaces: { name: "Маркетплейсы", icon: "📦", color: "#a855f7" }
     };
 
     let selectedCat = 'supermarkets';
-    let txs = JSON.parse(localStorage.getItem('kp_txs')) || [];
+    let expenses = JSON.parse(localStorage.getItem('kp_expenses')) || [];
     let monthlyLimit = parseFloat(localStorage.getItem('kp_limit')) || 50000;
-
-    // Встроенный SVG-значок кошелька для PWA манифеста
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#06130E"/><rect x="88" y="152" width="320" height="240" rx="56" fill="#10B981"/><path d="M88 208C88 177.072 113.072 152 144 152H352C382.928 152 408 177.072 408 208V232H88V208Z" fill="#059669"/><rect x="280" y="236" width="136" height="92" rx="32" fill="#064E3B"/><circle cx="328" cy="282" r="18" fill="#FBBF24"/><circle cx="388" cy="148" r="84" fill="#FBBF24" stroke="#06130E" stroke-width="22"/><path d="M388 110V186M350 148H426" stroke="#06130E" stroke-width="22" stroke-linecap="round"/></svg>`;
-    const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
-    document.getElementById('apple-icon').href = iconUrl;
-
-    const manifestObj = {
-      name: "КэшПлюс — Умный учёт и выгода",
-      short_name: "КэшПлюс",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#06130e",
-      theme_color: "#06130e",
-      icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-    document.getElementById('dynamic-manifest').href = URL.createObjectURL(manifestBlob);
 
     function toggleTheme() {
       document.body.classList.toggle('light-theme');
       const isLight = document.body.classList.contains('light-theme');
       document.getElementById('themeBtn').innerText = isLight ? '🌙' : '☀️';
-      localStorage.setItem('kp_theme', isLight ? 'light' : 'dark');
-    }
-
-    if (localStorage.getItem('kp_theme') === 'light') {
-      toggleTheme();
-    }
-
-    function togglePrivacy(open) {
-      document.getElementById('privacyModal').classList.toggle('open', open);
     }
 
     function switchTab(tab) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
       document.getElementById('nav-' + tab).classList.add('active');
     }
 
@@ -855,7 +769,7 @@
     }
 
     function changeLimit() {
-      const val = prompt('Введите новый месячный лимит расходов (₽):', monthlyLimit);
+      const val = prompt('Укажите месячный лимит расходов в рублях:', monthlyLimit);
       const num = parseFloat(val);
       if (num && num > 0) {
         monthlyLimit = num;
@@ -864,115 +778,134 @@
       }
     }
 
-    function saveTx() {
+    function addExpense() {
       const amtInp = document.getElementById('amountInput');
       const noteInp = document.getElementById('noteInput');
       const amount = parseFloat(amtInp.value);
-      if (!amount || amount <= 0) {
-        alert('Укажите сумму расхода!');
-        return;
-      }
+      if (!amount || amount <= 0) return alert('Введите сумму расхода!');
 
-      txs.unshift({
+      expenses.unshift({
         id: Date.now(),
         cat: selectedCat,
         amount: amount,
         note: noteInp.value.trim(),
         date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
       });
-
-      localStorage.setItem('kp_txs', JSON.stringify(txs));
+      localStorage.setItem('kp_expenses', JSON.stringify(expenses));
       amtInp.value = '';
       noteInp.value = '';
       render();
     }
 
     function deleteTx(id) {
-      txs = txs.filter(t => t.id !== id);
-      localStorage.setItem('kp_txs', JSON.stringify(txs));
+      expenses = expenses.filter(x => x.id !== id);
+      localStorage.setItem('kp_expenses', JSON.stringify(expenses));
       render();
     }
 
     function clearAll() {
-      if (txs.length === 0) return;
+      if (!expenses.length) return;
       if (confirm('Очистить всю историю расходов?')) {
-        txs = [];
-        localStorage.setItem('kp_txs', JSON.stringify(txs));
+        expenses = [];
+        localStorage.setItem('kp_expenses', JSON.stringify(expenses));
         render();
+      }
+    }
+
+    function openPrivacy() {
+      document.getElementById('privacyModal').style.display = 'flex';
+    }
+
+    function closePrivacy(e) {
+      if (e.target.id === 'privacyModal') {
+        document.getElementById('privacyModal').style.display = 'none';
       }
     }
 
     function render() {
       let total = 0;
       const sums = { supermarkets: 0, cafes: 0, taxi: 0, marketplaces: 0 };
-
-      txs.forEach(t => {
-        total += t.amount;
-        if (sums[t.cat] !== undefined) sums[t.cat] += t.amount;
+      expenses.forEach(e => {
+        total += e.amount;
+        if (sums[e.cat] !== undefined) sums[e.cat] += e.amount;
       });
 
-      document.getElementById('totalSpent').innerText = total.toLocaleString('ru-RU') + ' ₽';
-      document.getElementById('limitBtn').innerText = `Лимит: ${monthlyLimit.toLocaleString('ru-RU')} ₽ ✎`;
+      document.getElementById('totalAmount').innerText = total.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('limitDisplay').innerText = monthlyLimit.toLocaleString('ru-RU') + ' ₽';
 
-      const pctUsed = Math.min(100, Math.round((total / monthlyLimit) * 100));
+      const pct = Math.min(100, Math.round((total / monthlyLimit) * 100));
       const left = Math.max(0, monthlyLimit - total);
+      document.getElementById('limitPercentText').innerText = 'Использовано ' + pct + '%';
+      document.getElementById('limitLeftText').innerText = 'Осталось: ' + left.toLocaleString('ru-RU') + ' ₽';
 
-      document.getElementById('budgetPct').innerText = `Использовано ${pctUsed}%`;
-      document.getElementById('budgetLeft').innerText = `Осталось ${left.toLocaleString('ru-RU')} ₽`;
+      const fillEl = document.getElementById('limitFill');
+      fillEl.style.width = pct + '%';
+      fillEl.classList.toggle('warning', pct >= 85);
 
-      const fill = document.getElementById('budgetFill');
-      fill.style.width = pctUsed + '%';
-      fill.className = 'progress-fill' + (pctUsed >= 90 ? ' danger' : pctUsed >= 70 ? ' warning' : '');
+      // Цветная шкала и легенда
+      const barEl = document.getElementById('catBar');
+      const legEl = document.getElementById('catLegend');
+      if (total > 0) {
+        barEl.innerHTML = Object.keys(CATS).map(k => {
+          const w = (sums[k] / total) * 100;
+          return w > 0 ? `<div style="width:${w}%; background:${CATS[k].color};"></div>` : '';
+        }).join('');
+      } else {
+        barEl.innerHTML = '';
+      }
 
-      // Категории в процентах
-      ['supermarkets', 'cafes', 'taxi', 'marketplaces'].forEach(c => {
-        const p = total > 0 ? Math.round((sums[c] / total) * 100) : 0;
-        document.getElementById('pct-' + c).innerText = p + '%';
-        document.getElementById('seg-' + c).style.width = (total > 0 ? Math.max(4, p) : 25) + '%';
-      });
+      legEl.innerHTML = Object.keys(CATS).map(k => {
+        const p = total > 0 ? Math.round((sums[k] / total) * 100) : 0;
+        return `<div class="legend-item">
+          <span><i class="dot" style="background:${CATS[k].color};"></i>${CATS[k].name}</span>
+          <b>${p}%</b>
+        </div>`;
+      }).join('');
 
-      // Умный подбор оффера
-      let topCat = null, maxCatVal = 0;
+      // Подбор умного оффера
+      let topCat = null, maxVal = 0;
       for (const [k, v] of Object.entries(sums)) {
-        if (v > maxCatVal) { maxCatVal = v; topCat = k; }
+        if (v > maxVal) { maxVal = v; topCat = k; }
       }
 
       let offer = OFFERS.default;
-      if (pctUsed >= 85) {
-        offer = OFFERS.overlimit;
-      } else if (topCat && maxCatVal > 0) {
+      if (pct >= 85 && total > 0) {
+        offer = OFFERS.limitAlert;
+      } else if (topCat && maxVal > 0) {
         offer = OFFERS[topCat];
       }
 
-      const cb = Math.max(150, Math.round(maxCatVal * 0.07));
-      document.getElementById('promoTitle').innerText = offer.title;
-      document.getElementById('promoDesc').innerText = offer.desc.replace('{cb}', cb.toLocaleString('ru-RU'));
-      document.getElementById('promoCta').innerText = offer.btn;
-      document.getElementById('promoCta').href = offer.url;
+      const cb = Math.max(200, Math.round(maxVal * 0.07));
+      document.getElementById('promoTag').innerText = offer.tag;
+      document.getElementById('promoTitle').innerText = offer.title.replace('{cb}', cb.toLocaleString('ru-RU'));
+      document.getElementById('promoDesc').innerText = offer.desc;
+      document.getElementById('promoLink').innerText = offer.btn;
+      document.getElementById('promoLink').href = offer.url;
       document.getElementById('promoErid').innerText = offer.erid;
 
-      // Отрисовка списка
-      const list = document.getElementById('txList');
-      if (txs.length === 0) {
-        list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:18px 0; font-size:13px;">Записей пока нет. Добавьте первую трату выше!</div>';
+      // Список транзакций
+      const txEl = document.getElementById('txList');
+      if (!expenses.length) {
+        txEl.innerHTML = '<div style="text-align:center; color:var(--text-dim); padding:16px 0; font-size:13px;">Записей пока нет. Добавьте первую покупку!</div>';
         return;
       }
 
-      list.innerHTML = txs.map(t => `
-        <div class="tx-item">
-          <div class="tx-left">
-            <div class="tx-ico">${CAT_META[t.cat].icon}</div>
-            <div>
-              <div class="tx-name">${t.note ? t.note : CAT_META[t.cat].name}</div>
-              <div class="tx-sub">${t.note ? CAT_META[t.cat].name + ' • ' : ''}${t.date}</div>
-            </div>
+      txEl.innerHTML = expenses.map(e => `
+        <div class="tx-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">${CATS[e.cat].icon} ${e.note || CATS[e.cat].name}</div>
+            <div style="font-size:11px; color:var(--text-dim);">${CATS[e.cat].name} • ${e.date}</div>
           </div>
           <div class="tx-right">
-            <span class="tx-sum">-${t.amount.toLocaleString('ru-RU')} ₽</span>
-            <button class="del-btn" onclick="deleteTx(${t.id})">✕</button>
+            <span style="font-weight:800; font-size:14px;">-${e.amount.toLocaleString('ru-RU')} ₽</span>
+            <button class="del-btn" onclick="deleteTx(${e.id})">✕</button>
           </div>
         </div>
       `).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
     render();
